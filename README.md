@@ -5,6 +5,25 @@
 
 本站使用 **Gugu Post（咕嘎邮便局）**，主题目录为 `themes/hexo-theme-gugu-post/`，站点配置为 `theme: hexo-theme-gugu-post`。主题结构与来源见 [主题说明](themes/hexo-theme-gugu-post/README.md)。
 
+## 文章写作与润色
+
+项目已集成两个写作技能，文件随仓库维护：[AGENTS.md](AGENTS.md) 负责引导助手在文章任务中使用它们。
+
+- [`blog-writing`](.agents/skills/blog-writing/SKILL.md)：从实际材料起草技术文章、实践记录和一般文章，成稿后检查自然表达，遵守本博客的 Hexo 文件约定。
+- [`humanizer-zh`](.agents/skills/humanizer-zh/SKILL.md)：润色已有中文，减少空话、重复和模板化表达，同时保留事实、限定条件和作者声音。上游为 [op7418/Humanizer-zh](https://github.com/op7418/Humanizer-zh)，固定版本与许可证见 [来源记录](.agents/skills/humanizer-zh/UPSTREAM.md)。
+
+后续可以直接这样说：
+
+```text
+$blog-writing 把这次实现整理成一篇技术文章，依据项目代码写作并保存到博客。
+
+$blog-writing 给 source/_posts/前端/在Hexo博客中渲染3D模型.md 去 AI 味，保留代码和技术结论。
+
+$humanizer-zh 只审阅下面这段文字，指出空话与重复，暂不修改文件。
+```
+
+写作入口会先整理事实，再润色表达；既有文章的 front matter、标题锚点、代码、链接和模型配置默认保留。没有依据的经历、数据和测试结果不会为了丰富文章而补写。技能放在站点 `source/` 目录之外，不参与 Hexo 页面生成，也没有增加博客运行依赖。
+
 ## 文章中的 3D 模型
 
 本地运行 `npm run s`，打开 `http://localhost:4000/3d-demo/` 查看分步装配演示，页脚的「3D 实验」也可以进入。

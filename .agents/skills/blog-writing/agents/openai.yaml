@@ -1,0 +1,4 @@
+interface:
+  display_name: "博客写作与润色"
+  short_description: "为博客起草或润色技术文章，减少套话并保留事实与代码"
+  default_prompt: "使用 $blog-writing 为这个博客撰写或润色文章，保留事实、代码和作者语气。"

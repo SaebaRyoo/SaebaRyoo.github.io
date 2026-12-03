@@ -13,12 +13,12 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "_posts/工具/其他/如何使用obsidian配合hexo.md",
+                "file": "_posts/前端/在Hexo博客中渲染3D模型.md",
                 "mode": "source",
                 "source": false
               },
               "icon": "lucide-file",
-              "title": "如何使用obsidian配合hexo"
+              "title": "在Hexo博客中渲染3D模型"
             }
           }
         ]
@@ -191,24 +191,23 @@
   },
   "active": "f1c9af006ab65437",
   "lastOpenFiles": [
-    "images/gugu-doro/web/thumbs/04-starlit-reading.jpg",
-    "images/gugu-doro/web/thumbs/05-autumn-mail-route.jpg",
-    "images/gugu-doro/web/thumbs/anime-06-night-coding.jpg",
-    "images/gugu-doro/web/thumbs/03-coffee-break.jpg",
-    "images/gugu-doro/web/anime-01-seaside-post-960.jpg",
-    "images/gugu-doro/web/thumbs/anime-03-rainy-cafe.jpg",
-    "images/gugu-doro/web/thumbs/01-pair-programming.jpg",
-    "images/gugu-doro/web/thumbs/02-rainy-delivery.jpg",
-    "images/gugu-doro/web/thumbs/anime-01-seaside-post.jpg",
-    "images/gugu-doro/web/thumbs/anime-05-snowy-postcards.jpg",
-    "images/gugu-doro/web/thumbs/anime-02-coastal-train.jpg",
+    "_posts/工具/其他/如何使用obsidian配合hexo.md",
+    "images/gugu-doro/web/soft-doro-avatar.jpg",
+    "images/gugu-doro/web/soft-gugu-avatar.jpg",
+    "images/gugu-doro/web/soft-02-forest-delivery.jpg",
+    "images/gugu-doro/web/soft-03-debugging-break.jpg",
+    "images/gugu-doro/web/soft-01-sorting-letters.jpg",
+    "images/gugu-doro/web/thumbs/soft-01-sorting-letters.jpg",
+    "images/gugu-doro/web/thumbs/soft-02-forest-delivery.jpg",
+    "images/gugu-doro/web/thumbs/soft-03-debugging-break.jpg",
+    "images/gugu-doro/soft-03-debugging-break.png",
+    "images/gugu-doro/soft-02-forest-delivery.png",
     "images/gugu-doro/web/thumbs",
     "images/gugu-doro/prompts.json",
     "images/gugu-doro/web",
     "images/gugu-doro",
     "_posts/工具/其他",
     "web3.0/未命名.md",
-    "_posts/工具/其他/如何使用obsidian配合hexo.md",
     "_posts/web3.0/0.交易相关知识.md",
     "工具/git/Test.md",
     "_posts/web3.0/1. 概念.md",

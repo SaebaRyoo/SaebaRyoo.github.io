@@ -1,0 +1,4 @@
+interface:
+  display_name: "中文自然表达校对"
+  short_description: "润色中文文章和文档，减少空话与模板化表达并保留事实和作者语气"
+  default_prompt: "使用 $humanizer-zh 润色指定文章，保留技术结论、代码和文件元数据。"
