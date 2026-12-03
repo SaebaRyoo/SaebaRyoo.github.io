@@ -1,0 +1,32 @@
+{
+  "name": "hexo-theme-gugu-post",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gugu Post（咕嘎邮便局）：以信件、邮票和纸张为视觉语言的 Hexo 博客主题。",
+  "main": "package.json",
+  "scripts": {
+    "test": "echo test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SaebaRyoo/SaebaRyoo.github.io.git",
+    "directory": "themes/hexo-theme-gugu-post"
+  },
+  "keywords": [
+    "hexo",
+    "theme",
+    "gugu-post",
+    "post-office"
+  ],
+  "author": "Ryo (https://saebaryoo.github.io/)",
+  "contributors": [
+    "yuang01 (https://github.com/yuang01/) — original Bamboo theme"
+  ],
+  "license": "",
+  "bugs": {
+    "url": "https://github.com/SaebaRyoo/SaebaRyoo.github.io/issues"
+  },
+  "homepage": "https://saebaryoo.github.io/",
+  "devDependencies": {
+  }
+}

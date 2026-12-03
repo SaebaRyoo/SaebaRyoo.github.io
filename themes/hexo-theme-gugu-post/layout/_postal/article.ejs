@@ -2,7 +2,9 @@
   const category = page.categories && page.categories.last();
   const contents = theme.toc.on && page.toc !== false ? toc(page.content, { list_number: false }) : '';
   const hasDiagram = theme.mermaid.on && /class=["'][^"']*\bmermaid\b/.test(page.content);
+  const hasModel = page.content.includes('data-model3d="');
 %>
+<% if (hasModel) { %><link rel="stylesheet" href="<%= url_for('post-office/model3d.css') %>"><% } %>
 <article class="inner-page reading-page">
   <a class="breadcrumb" href="<%= url_for(blogPost ? config.archive_dir + '/' : 'about/') %>"><%- partial('_postal/icon', { name: blogPost ? 'box' : 'mail' }) %><%= blogPost ? '文章归档' : '关于 Ryo' %></a>
   <header class="article-heading">
@@ -37,5 +39,6 @@
   </div>
 </article>
 <% if (hasDiagram) { %><script defer src="<%= url_for('post-office/mermaid.min.js') %>"></script><% } %>
+<% if (hasModel) { %><script defer src="<%= url_for('post-office/model3d.js') %>"></script><% } %>
 <% if (page.mathjax) { %><%- partial('_partial/math/mathjax') %><% } %>
 <dialog class="image-dialog" aria-label="查看原图"><form method="dialog"><button class="icon-btn" aria-label="关闭原图"><%- partial('_postal/icon', { name: 'close' }) %></button></form><img alt=""></dialog>

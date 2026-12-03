@@ -201,7 +201,7 @@
     const viewer = document.querySelector('.image-dialog');
     if (viewer && typeof viewer.showModal === 'function') {
       prose.querySelectorAll('img').forEach(img => {
-        if (img.closest('a, button, .gallery-group, .mermaid')) return;
+        if (img.closest('a, button, .gallery-group, .mermaid, .model3d')) return;
         const zoom = document.createElement('button');
         zoom.type = 'button';
         zoom.className = 'zoom-trigger';
