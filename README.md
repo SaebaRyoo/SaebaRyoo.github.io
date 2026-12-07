@@ -5,6 +5,17 @@
 
 本站使用 **Gugu Post（咕嘎邮便局）**，主题目录为 `themes/hexo-theme-gugu-post/`，站点配置为 `theme: hexo-theme-gugu-post`。主题结构与来源见 [主题说明](themes/hexo-theme-gugu-post/README.md)。
 
+## RSS 订阅
+
+运行 `npm run g` 时，[hexo-generator-feed](https://github.com/hexojs/hexo-generator-feed) 会生成两种订阅文件，随站点一起发布：
+
+- RSS 2.0：<https://saebaryoo.github.io/rss.xml>
+- Atom 1.0：<https://saebaryoo.github.io/atom.xml>
+
+页脚的「RSS 订阅」链接指向 RSS 地址；页面也会声明两种格式的订阅地址，供阅读器自动发现。将任一地址添加到 RSS 阅读器即可订阅。
+
+订阅默认包含按发布时间倒序排列的最新 20 篇文章全文，可在 `_config.yml` 的 `feed` 配置中修改数量、内容和路径。互动模型等需要 JavaScript 的内容仍需打开原文查看。
+
 ## 文章写作与润色
 
 项目已集成两个写作技能，文件随仓库维护：[AGENTS.md](AGENTS.md) 负责引导助手在文章任务中使用它们。

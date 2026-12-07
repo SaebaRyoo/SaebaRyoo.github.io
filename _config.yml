@@ -117,6 +117,20 @@ theme: hexo-theme-gugu-post
 search:
   path: search.xml
   field: post
+
+# RSS / Atom 订阅：按发布时间提供最新 20 篇文章的全文
+feed:
+  type:
+    - atom
+    - rss2
+  path:
+    - atom.xml
+    - rss.xml
+  limit: 20
+  content: true
+  order_by: -date
+  autodiscovery: true
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:
