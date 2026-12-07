@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 520" fill="none">
+  <ellipse cx="320" cy="450" rx="175" ry="28" fill="#233e33" opacity=".08"/>
+  <g stroke="#35473e" stroke-width="2" stroke-linejoin="round">
+    <path d="m150 378 165-74 175 78-165 81z" fill="#d9cba3"/>
+    <path d="m150 378 175 80 165-76v22l-165 81-175-83z" fill="#b9ac88"/>
+    <path d="M205 348v-37m235 41v-37M319 304v-37m7 161v-37" stroke="#cda15b" stroke-width="10"/>
+    <path d="m167 262 150-68 158 72-150 71z" fill="#345e4e"/>
+    <path d="m167 262 158 71 150-67v10l-150 71-158-74z" fill="#233e33"/>
+    <path d="m247 258 62-28 65 30-62 29z" fill="#bf694d"/>
+    <path d="m247 258 65 29 62-27v11l-62 29-65-30z" fill="#934d39"/>
+    <path d="m377 267 26-12 24 11-27 13zm-39 18 26-12 24 11-27 13z" fill="#283e38"/>
+    <path d="m150 144 165-74 175 78-165 81z" fill="#bf694d"/>
+    <path d="m150 144 175 80 165-76v16l-165 81-175-80z" fill="#974c37"/>
+    <path d="m246 140 68 31m-52-39 68 31m-52-39 68 31m-52-39 68 31m-52-39 68 31" stroke="#283e38" stroke-width="7"/>
+  </g>
+  <path d="M110 151v220m420-220v220" stroke="#a8b1a1" stroke-width="2" stroke-dasharray="5 9"/>
+</svg>
