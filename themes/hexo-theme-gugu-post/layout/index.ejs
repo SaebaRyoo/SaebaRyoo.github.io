@@ -37,6 +37,7 @@
   </section>
   <aside class="mail-sidebar" aria-label="邮局侧栏">
     <%- partial('_postal/on-duty') %>
+    <%- partial('_postal/email-subscription', { placement: 'home' }) %>
     <section class="sorting-box">
       <div class="side-heading"><h2><%- partial('_postal/icon', { name: 'folder' }) %> 分类信箱</h2><a class="text-link" href="<%= url_for('categories/') %>">全部</a></div>
       <div class="sorting-links">

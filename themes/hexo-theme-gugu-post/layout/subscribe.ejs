@@ -1,0 +1,26 @@
+<section class="inner-page subscription-page" aria-labelledby="subscription-title">
+  <header class="page-heading">
+    <div class="letterhead" lang="en"><span class="letterhead-rule"></span> MAIL DELIVERY</div>
+    <h1 id="subscription-title">邮箱订阅</h1>
+    <p>留下一个收信地址，让新文章自己来找你。</p>
+  </header>
+  <% if (config.email_subscription?.enable && config.email_subscription.form_action) { %>
+    <div class="subscription-layout">
+      <%- partial('_postal/email-subscription', { placement: 'page' }) %>
+      <aside class="subscription-guide" aria-labelledby="subscription-guide-title">
+        <h2 id="subscription-guide-title">怎样收信</h2>
+        <ol>
+          <li><strong>填写邮箱</strong><span>点击「订阅来信」，在 follow.it 页面查看提交结果。</span></li>
+          <li><strong>确认订阅</strong><span>打开确认邮件，点击其中的链接。找不到时可以检查垃圾邮件箱。</span></li>
+          <li><strong>等下一封来信</strong><span>有新文章时，follow.it 会按你的投递设置发送邮件，默认每日汇总。</span></li>
+        </ol>
+      </aside>
+    </div>
+    <div class="subscription-details">
+      <p>邮箱会直接提交给 follow.it，用于确认和投递。免费服务的邮件可能包含 follow.it 的品牌和推荐内容；投递设置和退订可在邮件中管理。</p>
+      <p>喜欢用阅读器收信？也可以选择 <a class="text-link" href="<%= url_for('rss.xml') %>">RSS 订阅</a> 或 <a class="text-link" href="<%= url_for('atom.xml') %>">Atom 订阅</a>。</p>
+    </div>
+  <% } else { %>
+    <p>邮箱订阅暂未开放，你可以先使用 <a class="text-link" href="<%= url_for('rss.xml') %>">RSS 订阅</a> 接收更新。</p>
+  <% } %>
+</section>

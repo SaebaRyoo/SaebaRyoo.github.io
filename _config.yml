@@ -131,6 +131,13 @@ feed:
   order_by: -date
   autodiscovery: true
 
+# 邮箱订阅：follow.it 根据上面的 RSS 自动发送更新
+email_subscription:
+  enable: true
+  # 服务生成的公开表单地址，更换订阅源时需要重新生成
+  form_action: https://api.follow.it/subscription-form/anZsbXFQR0Z6TytiQ0lyVGdwU0NZdXN3VFVqWnIwTlE4eGdlcEVwelR6U0VaTDRGZGZlTjc3cDlwQXpKTUZzSmNBQTN6QU9xajZIczRTZmZJaUUwelpOR3dPcG9OVWw3YUh4dWNwUW1ZWnNPak5zdklKWXBQbzdHM2kxV09ubm98dnNqdDRTQ2c0QjB2cy9PR3o3ZGZYeEJzWEpGK1hzbzJlRGJINzE0dDNGUT0=/8
+  follow_url: https://follow.it/ryo?leanpub
+
 # Deployment
 ## Docs: https://hexo.io/docs/one-command-deployment
 deploy:

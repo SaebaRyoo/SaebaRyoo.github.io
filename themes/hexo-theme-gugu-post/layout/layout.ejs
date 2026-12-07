@@ -59,6 +59,7 @@
       <a class="footer-signature" href="<%= url_for('/') %>"><%- partial('_postal/icon', { name: 'mail' }) %> 咕嘎邮便局 <span>·</span> <%= config.author %></a>
       <nav aria-label="页脚导航">
         <% if (theme.Github.on) { %><a href="<%= theme.Github.url %>">GitHub</a><% } %>
+        <% if (config.email_subscription?.enable && config.email_subscription.form_action) { %><a href="<%= url_for('subscribe/') %>">邮箱订阅</a><% } %>
         <% if (feedPath) { %><a href="<%= url_for(feedPath) %>">RSS 订阅</a><% } %>
         <a href="<%= url_for('tags/') %>">标签</a>
         <a href="<%= url_for('visualization-layout/') %>">可视化实验</a>

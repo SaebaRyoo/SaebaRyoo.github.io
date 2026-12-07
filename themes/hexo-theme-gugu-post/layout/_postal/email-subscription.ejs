@@ -1,0 +1,19 @@
+<% const subscription = config.email_subscription; %>
+<% if (subscription?.enable && subscription.form_action) { %>
+  <section class="newsletter-card newsletter-<%= placement %>" aria-labelledby="newsletter-title-<%= placement %>">
+    <div class="newsletter-heading">
+      <span class="newsletter-seal" aria-hidden="true"><%- partial('_postal/icon', { name: 'mail' }) %></span>
+      <div><p class="newsletter-kicker">邮局投递服务</p><h2 id="newsletter-title-<%= placement %>">新文章，寄给你</h2></div>
+    </div>
+    <p class="newsletter-description">把新的开发手记送进收件箱，按天汇总，有更新才寄。</p>
+    <form class="newsletter-form" action="<%= subscription.form_action %>" method="post" accept-charset="UTF-8">
+      <label for="newsletter-email-<%= placement %>">邮箱地址</label>
+      <div class="newsletter-fields">
+        <input id="newsletter-email-<%= placement %>" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" required aria-describedby="newsletter-note-<%= placement %>">
+        <button class="button button-ink" type="submit">订阅来信 <%- partial('_postal/icon', { name: 'plane' }) %></button>
+      </div>
+    </form>
+    <p class="newsletter-note" id="newsletter-note-<%= placement %>">提交后前往 follow.it 完成订阅，并到邮箱点击确认链接。每封更新邮件都可退订。</p>
+    <p class="newsletter-provider">邮件服务由 <a href="<%= subscription.follow_url %>" rel="external">follow.it</a> 提供 · <a href="https://follow.it/info/privacy" rel="external">隐私说明</a></p>
+  </section>
+<% } %>

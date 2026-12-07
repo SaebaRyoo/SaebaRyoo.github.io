@@ -24,6 +24,7 @@
       <% if (blogPost && theme.copyright.on && page.copyright !== false) { %>
         <div class="article-credit"><span>作者 <%= config.author %></span><a href="<%= theme.CDN.copyRight %>" rel="license">CC BY-NC-ND 4.0</a><button class="text-link" type="button" data-copy-url hidden>复制文章链接</button></div>
       <% } %>
+      <% if (blogPost) { %><%- partial('_postal/email-subscription', { placement: 'article' }) %><% } %>
       <% if (blogPost && theme.postNav.on && (page.prev || page.next)) { %>
         <nav class="article-neighbours" aria-label="相邻文章"><% [[page.prev, '上一篇'], [page.next, '下一篇']].forEach(([post, label]) => { if (post) { %>
           <a href="<%= url_for(post.path) %>"><small><%= label %></small><strong><%= post.title %></strong></a>

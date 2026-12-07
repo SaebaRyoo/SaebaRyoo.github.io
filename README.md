@@ -16,6 +16,14 @@
 
 订阅默认包含按发布时间倒序排列的最新 20 篇文章全文，可在 `_config.yml` 的 `feed` 配置中修改数量、内容和路径。互动模型等需要 JavaScript 的内容仍需打开原文查看。
 
+## 邮箱订阅
+
+邮箱订阅页面为 <https://www.dev.ryozhu.top/subscribe/>，首页侧栏、文章末尾和页脚均有入口。表单使用 HTTPS POST 将读者的邮箱直接提交给 [follow.it](https://follow.it/ryo?leanpub)，由服务商处理邮箱确认、RSS 更新检查、邮件投递和退订。表单不依赖 JavaScript，邮箱不会保存到博客仓库。
+
+当前订阅源使用 <https://www.dev.ryozhu.top/rss.xml>，已生成对应的公开表单地址。读者提交后会前往 follow.it 查看结果，再通过确认邮件启用订阅。默认按天汇总，有新内容才发送；免费 Basic 方案的 RSS 检查间隔及品牌、推荐内容等限制以 [服务商的方案说明](https://follow.it/publishers/features-and-pricing) 为准。
+
+配置在 `_config.yml` 的 `email_subscription` 下：`enable` 控制表单和入口是否显示，`form_action` 为服务商生成的公开提交地址，`follow_url` 为读者订阅页面。更换订阅源时，需在 follow.it 重新生成这两个地址。若要管理订阅源，可在 [订阅页面](https://follow.it/ryo?leanpub) 点击「Claim it」认领，并完成账号登录和网站所有权验证。
+
 ## 文章写作与润色
 
 项目已集成两个写作技能，文件随仓库维护：[AGENTS.md](AGENTS.md) 负责引导助手在文章任务中使用它们。

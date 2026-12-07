@@ -297,6 +297,44 @@ img { max-width: 100%; height: auto; }
 .footer-signature { display: inline-flex; align-items: center; gap: .45rem; font: 700 1rem var(--display); color: var(--ink); }
 .site-footer nav { font-size: .86rem; color: var(--muted); }
 
+/* A small outgoing letter, shared by the sidebar and the end of an article. */
+.newsletter-card { min-width: 0; position: relative; padding: 1.25rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--sheet); }
+.newsletter-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--stripe); }
+.newsletter-heading { display: flex; align-items: center; gap: .75rem; color: var(--ink); }
+.newsletter-seal { flex: none; display: grid; place-items: center; width: 2.55rem; height: 2.55rem; border: 1px solid var(--red); border-radius: 50%; color: var(--red); transform: rotate(-9deg); }
+.newsletter-seal .icon { width: 1.35rem; height: 1.35rem; }
+.newsletter-kicker { color: var(--muted); font-size: .75rem; letter-spacing: .1em; }
+.newsletter-heading h2 { margin-top: .1rem; font: 800 1.45rem/1.4 var(--display); }
+.newsletter-description { margin-top: .8rem; color: var(--body); font-size: .92rem; }
+.newsletter-form { margin-top: 1rem; }
+.newsletter-form label { display: block; color: var(--ink); font-size: .85rem; font-weight: 650; margin-bottom: .4rem; }
+.newsletter-fields { display: flex; gap: .55rem; }
+.newsletter-fields input { width: 100%; min-width: 0; min-height: 2.85rem; padding: .6rem .75rem; border: 1px solid var(--rule); border-radius: 3px; background: var(--paper); color: var(--ink); font-size: 1rem; }
+.newsletter-fields input::placeholder { color: var(--muted); opacity: 1; }
+.newsletter-fields .button { flex: none; white-space: nowrap; }
+.newsletter-note { margin-top: .75rem; color: var(--muted); font-size: .8rem; line-height: 1.8; }
+.newsletter-provider { margin-top: .55rem; color: var(--muted); font-size: .75rem; }
+.newsletter-provider a { text-decoration: underline; text-underline-offset: 3px; }
+.newsletter-provider a:hover { color: var(--red); }
+.newsletter-home .newsletter-heading { gap: .6rem; }
+.newsletter-home .newsletter-heading h2 { font-size: 1.22rem; }
+.newsletter-home .newsletter-seal { width: 2.25rem; height: 2.25rem; }
+.newsletter-home .newsletter-fields { flex-direction: column; }
+.newsletter-article { margin: 1.6rem 0; padding: 1.5rem; }
+.subscription-page { max-width: 60rem; }
+.subscription-layout { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2.5rem; align-items: start; }
+.newsletter-page { padding: clamp(1.25rem, 3vw, 2rem); box-shadow: 3px 4px 0 var(--shadow); }
+.subscription-guide { padding-top: .35rem; }
+.subscription-guide h2 { color: var(--ink); font: 800 1.3rem/1.4 var(--display); }
+.subscription-guide ol { list-style: none; padding: 0; margin: .75rem 0 0; counter-reset: delivery; }
+.subscription-guide li { position: relative; padding: .8rem 0 .8rem 2.45rem; border-top: 1px dashed var(--faint); counter-increment: delivery; }
+.subscription-guide li::before { content: '0' counter(delivery); position: absolute; top: .9rem; left: 0; color: var(--red); font: .85rem var(--mono); }
+.subscription-guide strong, .subscription-guide span { display: block; }
+.subscription-guide strong { color: var(--ink); font-size: .95rem; }
+.subscription-guide span { margin-top: .2rem; color: var(--muted); font-size: .86rem; }
+.subscription-details { margin-top: 1.75rem; padding-top: 1rem; border-top: 1px dashed var(--rule); color: var(--muted); font-size: .86rem; }
+.subscription-details p + p { margin-top: .7rem; }
+
 dialog { color: var(--body); background: var(--paper); border: 1px solid var(--ink); border-radius: 5px; box-shadow: 3px 5px 0 var(--shadow); }
 dialog::backdrop { background: #14251e85; }
 .search-dialog { width: min(36rem, calc(100% - 2rem)); padding: 1.35rem; max-height: 78dvh; margin: min(13vh, 6rem) auto auto; }
@@ -373,6 +411,8 @@ dialog::backdrop { background: #14251e85; }
   .article-heading { margin-bottom: 1rem; }
   .about-picture { width: 88%; max-width: 22rem; }
   .footer-inner { align-items: start; }
+  .subscription-layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .newsletter-article { padding: 1.2rem; }
 }
 @media (max-width: 460px) {
   .mail-sidebar, .topic-grid { grid-template-columns: minmax(0, 1fr); }
@@ -385,6 +425,7 @@ dialog::backdrop { background: #14251e85; }
   .archive-row { gap: .8rem; }
   .about-counts { gap: 1.1rem; }
   .footer-inner { flex-direction: column; }
+  .newsletter-fields { flex-direction: column; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
