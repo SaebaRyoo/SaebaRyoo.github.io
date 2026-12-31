@@ -1,0 +1,326 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="从登录状态的位置和撤销生效时间出发，用七张 Excalidraw 图梳理 Session、JWT、双 Token、BFF 和网关令牌兑换的取舍。">
+  <meta property="og:title" content="图解登录态：Session、JWT、双 Token 与 BFF 怎么选 · Ryo的小站">
+  <meta property="og:description" content="从登录状态的位置和撤销生效时间出发，用七张 Excalidraw 图梳理 Session、JWT、双 Token、BFF 和网关令牌兑换的取舍。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://saebaryoo.github.io/images/gugu-doro/web/05-autumn-mail-route.jpg">
+  <link rel="canonical" href="https://saebaryoo.github.io/2026/12/07/wang-luo/auth-session-jwt-bff/">
+  <link rel="icon" href="/post-office/gugu-icon.png" type="image/png">
+  <title>图解登录态：Session、JWT、双 Token 与 BFF 怎么选 · Ryo的小站</title>
+  <script>
+    try {
+      var storedDark = localStorage.getItem('dark');
+      document.documentElement.dataset.theme = (storedDark === null ? matchMedia('(prefers-color-scheme: dark)').matches : storedDark === 'true') ? 'dark' : 'light';
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/post-office/post.css">
+  <script defer src="/post-office/post.js"></script>
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Ryo的小站" type="application/atom+xml">
+<link rel="alternate" href="/rss.xml" title="Ryo的小站" type="application/rss+xml">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.3 8.5-6.3"/></symbol>
+    <symbol id="i-wing" viewBox="0 0 32 24"><path d="M1.5 6.5h8m-6.5 4h5m-3.5 4h2"/><path d="M12 5h18l-5 14H7z" fill="currentColor" stroke="none"/><path d="m12 7 6 5.6 10-5.8" stroke="var(--wing-line, #235344)"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3z"/><path d="m3 10 9 6 9-6"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(-8 12 12)"/><path d="M8 8h.1m4 4h.1m3.9 4h.1" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.8A8.5 8.5 0 0 1 8.2 3.5a8.8 8.8 0 1 0 12.3 12.3Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 15 6 5h12l3 10v4H3z"/><path d="M3 14h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 3h10v11H3z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 13a8 8 0 0 1-14 5l-2-2m0 5v-5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M4 16h16v4H4zM7 16c0-3 3-3.5 3-5V9a4 4 0 1 1 4 0v2c0 1.5 3 2 3 5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="m3 3 8 .3L21 13l-8 8-9.7-9.7z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-7-6.5 18-4.3-7.7L2 10Z"/><path d="M11.2 13.3 22 3"/></symbol>
+  </defs>
+</svg>
+
+  <a class="skip" href="#main-content">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="Ryo的小站首页">
+        <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 32 24"><use href="#i-wing"/></svg></span>
+        <span><strong>Ryo的小站</strong><small lang="en">GUGU POST</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        
+          <a href="/">首页</a>
+        
+          <a href="/archives/">文章归档</a>
+        
+          <a href="/categories/">分类索引</a>
+        
+          <a href="/visualization-layout/">实验室</a>
+        
+          <a href="/about/">关于</a>
+        
+      </nav>
+      <div class="header-tools">
+        <button class="search-trigger" type="button" data-search-open hidden aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+<span>搜索</span><kbd>/</kbd></button>
+        
+          <button type="button" class="icon-btn theme-trigger" data-theme-toggle hidden aria-label="夜间模式" title="夜间模式"><svg class="icon" aria-hidden="true"><use class="moon" href="#i-moon"/><use class="sun" href="#i-sun"/></svg></button>
+        
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">
+
+<article class="inner-page reading-page">
+  <a class="breadcrumb" href="/archives/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"/></svg>
+文章归档</a>
+  <header class="article-heading">
+    <div class="letter-meta">
+      <a class="category-ink ink-network" href="/categories/%E7%BD%91%E7%BB%9C/">网络</a><span aria-hidden="true">/</span>
+      <time datetime="2026-12-07">2026.12.07</time><span aria-hidden="true">/</span>Ryo
+    </div>
+    <h1>图解登录态：Session、JWT、双 Token 与 BFF 怎么选</h1>
+    <div class="article-tags"><a href="/tags/%E8%BA%AB%E4%BB%BD%E8%AE%A4%E8%AF%81/"># 身份认证</a><a href="/tags/Session/"># Session</a><a href="/tags/JWT/"># JWT</a><a href="/tags/Web%E5%AE%89%E5%85%A8/"># Web安全</a></div>
+  </header>
+  <div class="reading-grid with-toc">
+    
+      <aside class="contents"><details open><summary>信件目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E5%88%86%E6%B8%85%E5%9B%9B%E4%B8%AA%E6%A6%82%E5%BF%B5"><span class="toc-text">先分清四个概念</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%80%EF%BC%9ASession-Cookie"><span class="toc-text">方案一：Session + Cookie</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%BA%8C%EF%BC%9A%E4%B8%8D%E9%80%8F%E6%98%8E-token-Redis"><span class="toc-text">方案二：不透明 token + Redis</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%89%EF%BC%9AJWT-%E6%9C%AC%E5%9C%B0%E6%A0%A1%E9%AA%8C"><span class="toc-text">方案三：JWT 本地校验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E5%9B%9B%EF%BC%9AJWT-%E6%92%A4%E9%94%80%E8%A1%A8"><span class="toc-text">方案四：JWT + 撤销表</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%BA%94%EF%BC%9AAccess-Token-Refresh-Token"><span class="toc-text">方案五：Access Token + Refresh Token</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E5%85%AD%EF%BC%9ASPA-BFF-%E4%BC%9A%E8%AF%9D-Cookie"><span class="toc-text">方案六：SPA + BFF + 会话 Cookie</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%96%B9%E6%A1%88%E4%B8%83%EF%BC%9A%E5%AF%B9%E5%A4%96%E4%B8%8D%E9%80%8F%E6%98%8E-token%EF%BC%8C%E5%AF%B9%E5%86%85%E7%9F%AD%E6%9C%9F-JWT"><span class="toc-text">方案七：对外不透明 token，对内短期 JWT</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E6%80%8E%E6%A0%B7%E6%8C%89%E9%9C%80%E6%B1%82%E9%80%89%E6%8B%A9"><span class="toc-text">怎样按需求选择</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%98%85%E8%AF%BB%E5%8E%9F%E6%96%87%E6%97%B6%E9%9C%80%E8%A6%81%E8%A1%A5%E5%85%85%E7%9A%84%E5%87%A0%E4%B8%AA%E8%BE%B9%E7%95%8C"><span class="toc-text">阅读原文时需要补充的几个边界</span></a></li></ol></nav></details></aside>
+    
+    <div class="reading-column">
+      <div class="prose"><p>这篇笔记源于减瓦的<a target="_blank" rel="noopener" href="https://juejin.cn/post/7684261460002701338">《被吹上天的 JWT，为什么主流网站一个都不用》</a>。原文提醒：浏览器登录态要考虑退出、封禁和权限变更，单靠 JWT 验签不能解决这些问题。</p>
+<p>下面保留这个选型思路，结合规范补充各方案的流程和边界。原文对网站实现的推断不作为这里的选型依据。</p>
+<span id="more"></span>
+
+<h2 id="先分清四个概念"><a href="#先分清四个概念" class="headerlink" title="先分清四个概念"></a>先分清四个概念</h2><table>
+<thead>
+<tr>
+<th>概念</th>
+<th>解决的问题</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Cookie</td>
+<td>浏览器怎样保存、按规则携带数据</td>
+<td>请求中的 <code>Cookie</code> 头</td>
+</tr>
+<tr>
+<td>Session</td>
+<td>多次请求怎样关联到同一个会话</td>
+<td><code>sessionId → 用户、会话过期时间</code></td>
+</tr>
+<tr>
+<td>token</td>
+<td>客户端拿什么凭证访问资源</td>
+<td>随机字符串、JWT</td>
+</tr>
+<tr>
+<td>JWT</td>
+<td>凭证中的声明怎样编码和保护</td>
+<td>包含 <code>sub</code>、<code>aud</code>、<code>exp</code> 的签名令牌</td>
+</tr>
+</tbody></table>
+<p>它们可以组合使用：Cookie 能装 Session ID，也能装 JWT；随机 token 可以通过 <code>Authorization</code> 头传递，也能由 Cookie 携带。判断方案时，要同时看<strong>凭证格式、携带方式、状态位置和校验规则</strong>。</p>
+<p>本文的 JWT 图采用常见的签名形式，即 JWS。它的内容采用 Base64URL 编码，拿到凭证的人通常能读出声明；JWT 也支持通过 JWE 加密，不能把“JWT”一概等同于明文内容。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc7519.html">RFC 7519</a>。</p>
+<h2 id="方案一：Session-Cookie"><a href="#方案一：Session-Cookie" class="headerlink" title="方案一：Session + Cookie"></a>方案一：Session + Cookie</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/01-session-cookie.svg" alt="Session 与 Cookie 的登录、请求及撤销流程"></p>
+<p><a href="/images/auth-session-jwt-bff/01-session-cookie.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/01-session-cookie.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>登录成功后，服务端创建会话，把随机 Session ID 写进 Cookie。后续请求由浏览器按 Cookie 规则携带这个标识，应用查到对应会话后再处理业务。</p>
+<p>会话可以保存在应用内存，也可以放到共享存储。图中画的是后者：请求落到应用 A 或 B，都读取同一份 Redis 会话。Spring Session 就提供了用 Redis 支撑 <code>HttpSession</code> 的方式，分布式部署并不要求改成 JWT。见 <a target="_blank" rel="noopener" href="https://docs.spring.io/spring-session/reference/guides/boot-redis.html">Spring Session 官方文档</a>。</p>
+<p>这类方案便于集中管理设备会话和踢人下线，但 Redis 的可用性、超时和容量也成为系统的一部分。删除会话后，<strong>下一次重新读取该状态的校验</strong>会拒绝请求；如果应用还缓存了会话，撤销就要等缓存失效或收到失效通知。已经通过校验的请求也不会因此自动中断。</p>
+<p>浏览器端的 Cookie 至少应认真配置 <code>Secure</code>、<code>HttpOnly</code>、<code>SameSite</code>，并在登录或权限级别变化时更新会话标识。会话还需要空闲超时和绝对超时，不能只依赖浏览器删除 Cookie。见 <a target="_blank" rel="noopener" href="https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html">OWASP Session Management</a>。</p>
+<h2 id="方案二：不透明-token-Redis"><a href="#方案二：不透明-token-Redis" class="headerlink" title="方案二：不透明 token + Redis"></a>方案二：不透明 token + Redis</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/02-opaque-token-redis.svg" alt="随机 token 经 Authorization 头传递，由网关查询 Redis 状态"></p>
+<p><a href="/images/auth-session-jwt-bff/02-opaque-token-redis.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/02-opaque-token-redis.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>这里的“不透明”是指客户端不需要解析 token 的业务含义。登录后拿到一个随机字符串，请求时通过 <code>Authorization: Bearer &lt;token&gt;</code> 发送；网关或应用根据这个字符串查到用户、有效期和授权范围。</p>
+<p>它和上一种方案都可以用“凭证标识对应服务端状态”来理解。图中选择 Header 通道，便于说明 App 和多端 API 的调用方式；两种方案的通道也可以互换。</p>
+<p>OAuth 的令牌内省提供了标准化的查询接口：资源服务向授权服务器询问 token 是否有效，以及相关授权信息。内省不限定 token 必须是不透明字符串，Redis 也不是必选存储。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc7662.html">RFC 7662</a>。</p>
+<p>自行实现随机 token 服务时，还需要负责安全随机数、过期、撤销、续期和多设备管理。浏览器使用 Header 也不会消除凭证存储问题：如果脚本能读取长期凭证，XSS 就可能把它带走。OWASP 明确建议不要把会话标识存进 <code>localStorage</code>。见 <a target="_blank" rel="noopener" href="https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html#local-storage">HTML5 Security Cheat Sheet</a>。</p>
+<h2 id="方案三：JWT-本地校验"><a href="#方案三：JWT-本地校验" class="headerlink" title="方案三：JWT 本地校验"></a>方案三：JWT 本地校验</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/03-jwt-local-validation.svg" alt="签发方签发 JWT，多个 API 使用公钥在本地校验"></p>
+<p><a href="/images/auth-session-jwt-bff/03-jwt-local-validation.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/03-jwt-local-validation.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>签发方把用户标识、目标服务和过期时间等声明写进 JWT，再签名。图中采用非对称签名：私钥留在签发方，API 使用受信任的公钥校验，不必为每个请求查询会话中心。</p>
+<p>这里省掉的是会话查询。业务数据和实时权限仍可能需要查库，公钥也需要安全分发、缓存和轮换。“本地校验”不代表整个系统没有状态。</p>
+<p>校验器不能只判断签名是否正确。允许的算法、密钥来源、签发者 <code>iss</code>、目标受众 <code>aud</code>、有效期以及令牌用途，都需要按协议和应用要求检查，不能让 token 自己决定信任规则。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc8725.html">RFC 8725</a>。</p>
+<p>最需要提前约定的是撤销窗口。假设示例 JWT 有效期为五分钟，管理员在签发后第一分钟封禁用户；如果 API 只验签和检查时间，旧 JWT 仍可能被接受到过期。签名保护声明的完整性，不能自动反映签发之后发生的变化。</p>
+<p>OAuth 本身允许自包含凭证与引用服务端状态的凭证，两者在撤销上的实现成本不同。短有效期和额外的在线校验都是处理办法。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc7009.html#section-3">RFC 7009 的实现说明</a>。</p>
+<h2 id="方案四：JWT-撤销表"><a href="#方案四：JWT-撤销表" class="headerlink" title="方案四：JWT + 撤销表"></a>方案四：JWT + 撤销表</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/04-jwt-revocation.svg" alt="API 验证 JWT 后继续查询 Redis 撤销表，以拒绝已撤销的令牌"></p>
+<p><a href="/images/auth-session-jwt-bff/04-jwt-revocation.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/04-jwt-revocation.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>在本地验签之外，再查一份撤销记录，就能主动拒绝尚未过期的 JWT。例如为 token 分配唯一 <code>jti</code>，退出或封禁时把它加入撤销表，记录保留到该 token 的有效期结束。</p>
+<p>撤销单个 token 和封禁整个用户是不同需求。后者可以借助用户维度的有效凭证索引或版本号，但校验方仍需要获得最新状态，不能只比较 JWT 内部自带的数据。</p>
+<p>这个方案保留了 JWT 的声明格式，也增加了在线依赖。既有系统需要兼容 JWT 时可以这样扩展；新系统若每次都要查询完整会话，也应比较直接使用不透明 token 是否更省事。</p>
+<p>查到的撤销结果如果再缓存十秒，就可能引入接近十秒的额外撤销延迟。RFC 7662 同样指出，缓存内省结果会在查询成本和状态新鲜度之间形成取舍，缓存也不能越过 token 的过期时间。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc7662.html#section-4">RFC 7662 的安全说明</a>。</p>
+<h2 id="方案五：Access-Token-Refresh-Token"><a href="#方案五：Access-Token-Refresh-Token" class="headerlink" title="方案五：Access Token + Refresh Token"></a>方案五：Access Token + Refresh Token</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/05-access-refresh-token.svg" alt="短期访问令牌调用 API，刷新令牌只发给授权服务器，并轮换和检测复用"></p>
+<p><a href="/images/auth-session-jwt-bff/05-access-refresh-token.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/05-access-refresh-token.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>双 Token 描述的是凭证分工，可以与前面的方案组合：</p>
+<ul>
+<li>Access Token（AT）用于访问资源，通常采用较短有效期，可以是 JWT，也可以是不透明 token。</li>
+<li>Refresh Token（RT）发给授权服务器换取新 AT，不应作为访问业务 API 的凭证。</li>
+</ul>
+<p>图中画的是 RT 轮换：使用 <code>RT-1</code> 刷新后得到新 AT 和 <code>RT-2</code>，旧 RT 失效，授权服务器保留它们的关联。发现旧 RT 被再次使用时，可以判断发生了复用并撤销相关授权。</p>
+<p>对于公共客户端，RFC 9700 要求使用发送者约束的 RT，或者 RT 轮换来检测重放；并不是所有系统都必须同时采用两种机制。见 <a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc9700.html#section-4.14">RFC 9700 §4.14</a>。</p>
+<p>双 Token 也没有自动实现即时退出：撤销 RT 可以阻止后续续签，已经签发的 AT 是否还有效，取决于资源服务的校验策略。</p>
+<p>实现时尤其要处理并发刷新。多个请求同时遇到过期，不应各自拿同一个 RT 去刷新；通常需要合并刷新操作，明确轮换的原子性、网络重试和失败后的重新登录行为。图中没有指定客户端的存储方式，浏览器与原生 App 需要分别设计。</p>
+<h2 id="方案六：SPA-BFF-会话-Cookie"><a href="#方案六：SPA-BFF-会话-Cookie" class="headerlink" title="方案六：SPA + BFF + 会话 Cookie"></a>方案六：SPA + BFF + 会话 Cookie</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/06-bff-session.svg" alt="SPA 仅持有会话 Cookie，BFF 保管 OAuth 令牌并代理 API 调用"></p>
+<p><a href="/images/auth-session-jwt-bff/06-bff-session.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/06-bff-session.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>BFF（Backend for Frontend）在 SPA 和资源 API 之间承担 OAuth 客户端职责。浏览器拿会话 Cookie 访问 BFF；BFF 保存 AT、RT，完成刷新，并在代理资源请求时附上 AT。</p>
+<p>这样，浏览器脚本无需持有 OAuth 令牌，内部 API 仍可使用 JWT。BFF 增加了服务部署和代理转发成本，也要限制可代理的目标，防止被当成任意请求转发器。</p>
+<p><a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc10017.html#section-6.1">RFC 10017</a> 将 BFF 列为浏览器 OAuth 架构中安全性较高的方案。它同时讨论了令牌中介后端和纯浏览器 OAuth 客户端，不能据此得出“SPA 只有一种合法实现”。只访问同域自有后端时，也可以直接使用会话，不必为分层而引入完整 OAuth。</p>
+<p><code>HttpOnly</code> 能阻止脚本直接读 Cookie，无法阻止已经执行的恶意脚本借用户浏览器发请求。因此 BFF 仍要防 XSS，Cookie 接口仍要有适合部署方式的 CSRF 防护。见 <a target="_blank" rel="noopener" href="https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html">OWASP CSRF Prevention</a>。</p>
+<p>如果确实只能部署纯 SPA，使用 OAuth 时应采用授权码流程和 PKCE，并单独评估存储、续期和 XSS 风险；<code>localStorage + RT</code> 不是一个可以直接套用的安全默认值。</p>
+<h2 id="方案七：对外不透明-token，对内短期-JWT"><a href="#方案七：对外不透明-token，对内短期-JWT" class="headerlink" title="方案七：对外不透明 token，对内短期 JWT"></a>方案七：对外不透明 token，对内短期 JWT</h2><p><img loading="lazy" src="/images/auth-session-jwt-bff/07-gateway-token-exchange.svg" alt="网关校验外部凭证后向令牌服务兑换受限的内部 JWT，由内部 API 验签"></p>
+<p><a href="/images/auth-session-jwt-bff/07-gateway-token-exchange.svg">查看 SVG 大图</a> · <a href="/images/auth-session-jwt-bff/07-gateway-token-exchange.excalidraw">下载 Excalidraw 源文件</a></p>
+<p>还可以把边界控制和内部调用拆开。外部客户端提交不透明 token，网关先确认它有效，再向受信任的令牌服务兑换内部 JWT。内部 JWT 限定目标服务、权限范围和较短有效期，供下游校验。</p>
+<p>这是基于令牌兑换能力的一种组合设计。<a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc8693.html">RFC 8693</a> 定义了 OAuth Token Exchange，但没有要求所有网关都采用图中的格式或部署方式。</p>
+<p>实现这类架构时，需要阻止外部请求绕过网关，也不能相信客户端自行提交的身份头。内部服务必须验证令牌来自受信任的签发方，且受众和权限与当前操作相符。</p>
+<p>外部凭证被撤销后，网关可以停止新的兑换；已经签发的内部 JWT 不会因此自动同步失效。RFC 8693 明确说明，输入、输出 token 之间并不存在通用的撤销联动保证。若业务要求立即阻断，还要增加失效传播或在线状态检查。</p>
+<h2 id="怎样按需求选择"><a href="#怎样按需求选择" class="headerlink" title="怎样按需求选择"></a>怎样按需求选择</h2><p>下面是基于上述机制的工程判断，具体选择仍取决于已有身份系统和部署条件。</p>
+<table>
+<thead>
+<tr>
+<th>需求</th>
+<th>可优先评估的方案</th>
+<th>需要接受的成本</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>自有 Web 应用，需要集中退出和设备管理</td>
+<td>Session + Cookie</td>
+<td>会话存储与 Cookie 防护</td>
+</tr>
+<tr>
+<td>多端 API，希望统一管理凭证</td>
+<td>不透明 token + 状态服务</td>
+<td>在线查询、过期与撤销管理</td>
+</tr>
+<tr>
+<td>多个服务需要独立校验，可接受短暂状态滞后</td>
+<td>短期 JWT</td>
+<td>密钥管理与撤销窗口</td>
+</tr>
+<tr>
+<td>已使用 JWT，又需要主动撤销</td>
+<td>JWT + 撤销表或版本校验</td>
+<td>状态依赖与缓存失效</td>
+</tr>
+<tr>
+<td>需要短期访问凭证和较长登录体验</td>
+<td>双 Token，与其他架构组合</td>
+<td>安全存储、刷新轮换与并发处理</td>
+</tr>
+<tr>
+<td>SPA 接入 OAuth，且可部署服务端</td>
+<td>BFF + 会话 Cookie</td>
+<td>代理服务、令牌保管与运维</td>
+</tr>
+<tr>
+<td>外部需要集中控制，内部需要受限身份传递</td>
+<td>网关校验 + 内部令牌兑换</td>
+<td>信任边界与撤销传播</td>
+</tr>
+</tbody></table>
+<p>选型前先写清两个时间要求：<strong>封禁后最多多久拒绝请求，权限变化后最多多久使用新权限。</strong> 再检查每条访问路径是否满足要求，包括网关缓存、服务缓存和已签发的令牌。</p>
+<p>Session 如果缓存旧角色，权限也会过时；JWT 如果每次查询最新权限，也能得到实时结果。凭证的名字不能替代具体的授权设计。</p>
+<h2 id="阅读原文时需要补充的几个边界"><a href="#阅读原文时需要补充的几个边界" class="headerlink" title="阅读原文时需要补充的几个边界"></a>阅读原文时需要补充的几个边界</h2><table>
+<thead>
+<tr>
+<th>容易形成的理解</th>
+<th>更准确的边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>看到 Cookie，就能确认网站使用服务端会话存储</td>
+<td>Cookie 也能装客户端会话状态。例如 <a target="_blank" rel="noopener" href="https://api.rubyonrails.org/classes/ActionDispatch/Session/CookieStore.html">Rails CookieStore</a> 将会话数据放进加密 Cookie，不能据此推断某网站的完整实现。</td>
+</tr>
+<tr>
+<td>JWT 放 Header 就必须存 <code>localStorage</code></td>
+<td>内存等位置也能保存凭证。Header 是否由脚本主动设置与凭证格式是两件事；OAuth 回调和刷新接口还要分别分析 CSRF。</td>
+</tr>
+<tr>
+<td><code>HttpOnly</code> 可以防住 XSS，<code>SameSite</code> 可以包办 CSRF</td>
+<td>前者限制 Cookie 的脚本读取，后者约束跨站携带；输入输出处理、脚本安全和 CSRF 校验仍需按接口设计。</td>
+</tr>
+<tr>
+<td>RFC 10017 在 2025 年发布</td>
+<td><a target="_blank" rel="noopener" href="https://www.rfc-editor.org/rfc/rfc10017.html">RFC Editor</a> 标注的发布时间是 <strong>2026 年 8 月</strong>，不要把早期草案时间当成 RFC 发布时间。</td>
+</tr>
+</tbody></table>
+<p>本文配图均附有 <code>.excalidraw</code> 源文件，可下载后在 <a target="_blank" rel="noopener" href="https://excalidraw.com/">Excalidraw</a> 中打开修改。图中的五分钟、十秒等数字用于解释时间窗口，不是生产环境的统一配置建议。</p>
+</div>
+      
+        <div class="article-credit"><span>作者 Ryo</span><a target="_blank" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">CC BY-NC-ND 4.0</a><button class="text-link" type="button" data-copy-url hidden>复制文章链接</button></div>
+      
+      
+
+  <section class="newsletter-card newsletter-article" aria-labelledby="newsletter-title-article">
+    <div class="newsletter-heading">
+      <span class="newsletter-seal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+</span>
+      <div><p class="newsletter-kicker">邮局投递服务</p><h2 id="newsletter-title-article">新文章，寄给你</h2></div>
+    </div>
+    <p class="newsletter-description">把新的开发手记送进收件箱，按天汇总，有更新才寄。</p>
+    <form class="newsletter-form" action="https://api.follow.it/subscription-form/anZsbXFQR0Z6TytiQ0lyVGdwU0NZdXN3VFVqWnIwTlE4eGdlcEVwelR6U0VaTDRGZGZlTjc3cDlwQXpKTUZzSmNBQTN6QU9xajZIczRTZmZJaUUwelpOR3dPcG9OVWw3YUh4dWNwUW1ZWnNPak5zdklKWXBQbzdHM2kxV09ubm98dnNqdDRTQ2c0QjB2cy9PR3o3ZGZYeEJzWEpGK1hzbzJlRGJINzE0dDNGUT0=/8" method="post" accept-charset="UTF-8">
+      <label for="newsletter-email-article">邮箱地址</label>
+      <div class="newsletter-fields">
+        <input id="newsletter-email-article" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" required aria-describedby="newsletter-note-article">
+        <button class="button button-ink" type="submit">订阅来信 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>
+</button>
+      </div>
+    </form>
+    <p class="newsletter-note" id="newsletter-note-article">提交后前往 follow.it 完成订阅，并到邮箱点击确认链接。每封更新邮件都可退订。</p>
+    <p class="newsletter-provider">邮件服务由 <a target="_blank" href="https://follow.it/ryo?leanpub" rel="external noopener">follow.it</a> 提供 · <a target="_blank" href="https://follow.it/info/privacy" rel="external noopener">隐私说明</a></p>
+  </section>
+
+
+      
+        <nav class="article-neighbours" aria-label="相邻文章">
+          <a href="/2026/12/03/qian-duan/zai-hexo-bo-ke-zhong-xuan-ran-3d-mo-xing/"><small>下一篇</small><strong>让 Hexo 博客支持 3D 模型：交互预览与分步演示</strong></a>
+        </nav>
+      
+      
+        <details class="comments" data-comment-src="https://utteranc.es/client.js" data-repo="SaebaRyoo/SaebaRyoo.github.io" data-term="pathname" data-light="github-light" data-dark="github-dark">
+          <summary>读者回信</summary>
+          <div class="comment-mount"></div><a class="text-link" target="_blank" rel="noopener" href="https://github.com/SaebaRyoo/SaebaRyoo.github.io/issues">在 GitHub 查看讨论</a>
+        </details>
+      
+    </div>
+  </div>
+</article>
+
+
+
+<dialog class="image-dialog" aria-label="查看原图"><form method="dialog"><button class="icon-btn" aria-label="关闭原图"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+</button></form><img alt=""></dialog>
+
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-signature" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+ 咕嘎邮便局 <span>·</span> Ryo</a>
+      <nav aria-label="页脚导航">
+        <a target="_blank" rel="noopener" href="https://github.com/SaebaRyoo">GitHub</a>
+        <a href="/subscribe/">邮箱订阅</a>
+        <a href="/rss.xml">RSS 订阅</a>
+        <a href="/tags/">标签</a>
+        <a href="/visualization-layout/">可视化实验</a>
+        <a href="/3d-demo/">3D 实验</a>
+        <a href="#main-content">回到顶部</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="mail-search" class="search-dialog" aria-labelledby="search-title" data-index="/search.xml">
+  <header class="dialog-head">
+    <h2 id="search-title">搜索来信</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+</button></form>
+  </header>
+  <label class="search-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+<input type="search" name="q" aria-label="搜索文章标题、标签或正文" placeholder="输入标题、标签或正文关键词" autocomplete="off"></label>
+  <p class="search-status" role="status" aria-live="polite">输入关键词查找文章。</p>
+  <ul class="search-results"></ul>
+</dialog>
+
+</body>
+</html>

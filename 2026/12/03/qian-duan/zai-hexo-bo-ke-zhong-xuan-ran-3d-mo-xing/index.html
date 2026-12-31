@@ -1,0 +1,405 @@
+
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="使用 model-viewer 为 Hexo 文章增加可旋转、缩放的 3D 模型，再用步骤、视角和动画时间点组织交互式实践教程。">
+  <meta property="og:title" content="让 Hexo 博客支持 3D 模型：交互预览与分步演示 · Ryo的小站">
+  <meta property="og:description" content="使用 model-viewer 为 Hexo 文章增加可旋转、缩放的 3D 模型，再用步骤、视角和动画时间点组织交互式实践教程。">
+  <meta property="og:type" content="article">
+  <meta property="og:image" content="https://saebaryoo.github.io/images/gugu-doro/web/04-starlit-reading.jpg">
+  <link rel="canonical" href="https://saebaryoo.github.io/2026/12/03/qian-duan/zai-hexo-bo-ke-zhong-xuan-ran-3d-mo-xing/">
+  <link rel="icon" href="/post-office/gugu-icon.png" type="image/png">
+  <title>让 Hexo 博客支持 3D 模型：交互预览与分步演示 · Ryo的小站</title>
+  <script>
+    try {
+      var storedDark = localStorage.getItem('dark');
+      document.documentElement.dataset.theme = (storedDark === null ? matchMedia('(prefers-color-scheme: dark)').matches : storedDark === 'true') ? 'dark' : 'light';
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="/post-office/post.css">
+  <script defer src="/post-office/post.js"></script>
+<meta name="generator" content="Hexo 6.3.0"><link rel="alternate" href="/atom.xml" title="Ryo的小站" type="application/atom+xml">
+<link rel="alternate" href="/rss.xml" title="Ryo的小站" type="application/rss+xml">
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="m3.5 6.5 8.5 6.3 8.5-6.3"/></symbol>
+    <symbol id="i-wing" viewBox="0 0 32 24"><path d="M1.5 6.5h8m-6.5 4h5m-3.5 4h2"/><path d="M12 5h18l-5 14H7z" fill="currentColor" stroke="none"/><path d="m12 7 6 5.6 10-5.8" stroke="var(--wing-line, #235344)"/></symbol>
+    <symbol id="i-open" viewBox="0 0 24 24"><path d="M3 10 12 3l9 7v10H3z"/><path d="m3 10 9 6 9-6"/></symbol>
+    <symbol id="i-dice" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3" transform="rotate(-8 12 12)"/><path d="M8 8h.1m4 4h.1m3.9 4h.1" stroke-width="3" stroke-linecap="round"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 15.8A8.5 8.5 0 0 1 8.2 3.5a8.8 8.8 0 1 0 12.3 12.3Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></symbol>
+    <symbol id="i-box" viewBox="0 0 24 24"><path d="M3 15 6 5h12l3 10v4H3z"/><path d="M3 14h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7V5h6l2 3h10v11H3z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M4 11a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 13a8 8 0 0 1-14 5l-2-2m0 5v-5h5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+    <symbol id="i-stamp" viewBox="0 0 24 24"><path d="M4 16h16v4H4zM7 16c0-3 3-3.5 3-5V9a4 4 0 1 1 4 0v2c0 1.5 3 2 3 5"/></symbol>
+    <symbol id="i-tag" viewBox="0 0 24 24"><path d="m3 3 8 .3L21 13l-8 8-9.7-9.7z"/><circle cx="7.5" cy="7.5" r="1"/></symbol>
+    <symbol id="i-plane" viewBox="0 0 24 24"><path d="m2 10 20-7-6.5 18-4.3-7.7L2 10Z"/><path d="M11.2 13.3 22 3"/></symbol>
+  </defs>
+</svg>
+
+  <a class="skip" href="#main-content">跳到正文</a>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="/" aria-label="Ryo的小站首页">
+        <span class="brand-mark"><svg aria-hidden="true" viewBox="0 0 32 24"><use href="#i-wing"/></svg></span>
+        <span><strong>Ryo的小站</strong><small lang="en">GUGU POST</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="主导航">
+        
+          <a href="/">首页</a>
+        
+          <a href="/archives/">文章归档</a>
+        
+          <a href="/categories/">分类索引</a>
+        
+          <a href="/visualization-layout/">实验室</a>
+        
+          <a href="/about/">关于</a>
+        
+      </nav>
+      <div class="header-tools">
+        <button class="search-trigger" type="button" data-search-open hidden aria-label="搜索文章" aria-haspopup="dialog"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+<span>搜索</span><kbd>/</kbd></button>
+        
+          <button type="button" class="icon-btn theme-trigger" data-theme-toggle hidden aria-label="夜间模式" title="夜间模式"><svg class="icon" aria-hidden="true"><use class="moon" href="#i-moon"/><use class="sun" href="#i-sun"/></svg></button>
+        
+      </div>
+    </div>
+  </header>
+  <main id="main-content" class="wrap" tabindex="-1">
+<link rel="stylesheet" href="/post-office/model3d.css">
+<article class="inner-page reading-page">
+  <a class="breadcrumb" href="/archives/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-box"/></svg>
+文章归档</a>
+  <header class="article-heading">
+    <div class="letter-meta">
+      <a class="category-ink ink-terminal" href="/categories/%E5%89%8D%E7%AB%AF/">前端</a><span aria-hidden="true">/</span>
+      <time datetime="2026-12-03">2026.12.03</time><span aria-hidden="true">/</span>Ryo
+    </div>
+    <h1>让 Hexo 博客支持 3D 模型：交互预览与分步演示</h1>
+    <div class="article-tags"><a href="/tags/Hexo/"># Hexo</a><a href="/tags/3D/"># 3D</a><a href="/tags/model-viewer/"># model-viewer</a></div>
+  </header>
+  <div class="reading-grid with-toc">
+    
+      <aside class="contents"><details open><summary>信件目录</summary><nav aria-label="文章目录"><ol class="toc"><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%85%88%E7%9C%8B%E4%B8%80%E4%B8%AA%E5%8F%AF%E4%BB%A5%E6%93%8D%E4%BD%9C%E7%9A%84%E4%BE%8B%E5%AD%90"><span class="toc-text">先看一个可以操作的例子</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E9%80%89%E6%8B%A9%E5%B7%A5%E5%85%B7%E5%92%8C%E6%A8%A1%E5%9E%8B%E6%A0%BC%E5%BC%8F"><span class="toc-text">选择工具和模型格式</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E4%BB%8E%E6%9C%80%E5%B0%8F%E7%9A%84%E6%B8%B2%E6%9F%93%E6%8E%A5%E5%85%A5%E5%BC%80%E5%A7%8B"><span class="toc-text">从最小的渲染接入开始</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%B0%81%E8%A3%85%E6%88%90%E5%8F%AF%E5%9C%A8%E6%96%87%E7%AB%A0%E4%B8%AD%E5%A4%8D%E7%94%A8%E7%9A%84%E6%A0%87%E7%AD%BE"><span class="toc-text">封装成可在文章中复用的标签</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E7%94%A8%E8%A7%86%E8%A7%92%E3%80%81%E5%8A%A8%E7%94%BB%E5%92%8C%E6%A0%87%E6%B3%A8%E7%BB%84%E7%BB%87%E6%AD%A5%E9%AA%A4"><span class="toc-text">用视角、动画和标注组织步骤</span></a><ol class="toc-child"><li class="toc-item toc-level-3"><a class="toc-link" href="#%E5%8F%AA%E5%88%87%E6%8D%A2%E8%A7%82%E5%AF%9F%E8%A7%92%E5%BA%A6"><span class="toc-text">只切换观察角度</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E8%AE%A9%E6%A8%A1%E5%9E%8B%E8%B7%9F%E7%9D%80%E6%AD%A5%E9%AA%A4%E7%A7%BB%E5%8A%A8"><span class="toc-text">让模型跟着步骤移动</span></a></li><li class="toc-item toc-level-3"><a class="toc-link" href="#%E6%A0%87%E8%AE%B0%E5%BD%93%E5%89%8D%E6%AD%A5%E9%AA%A4%E5%85%B3%E6%B3%A8%E7%9A%84%E9%83%A8%E4%BD%8D"><span class="toc-text">标记当前步骤关注的部位</span></a></li></ol></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%8A%A0%E8%BD%BD%E7%AD%96%E7%95%A5%E4%B8%8E%E9%98%85%E8%AF%BB%E4%BD%93%E9%AA%8C"><span class="toc-text">加载策略与阅读体验</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E8%B0%83%E8%AF%95%E6%97%B6%E5%AE%B9%E6%98%93%E9%81%87%E5%88%B0%E7%9A%84%E9%97%AE%E9%A2%98"><span class="toc-text">调试时容易遇到的问题</span></a></li><li class="toc-item toc-level-2"><a class="toc-link" href="#%E5%9C%A8%E6%9C%AC%E5%9C%B0%E9%A2%84%E8%A7%88%E4%B8%8E%E5%8F%91%E5%B8%83"><span class="toc-text">在本地预览与发布</span></a></li></ol></nav></details></aside>
+    
+    <div class="reading-column">
+      <div class="prose"><p>写实践教程时，有些信息很难只靠一张截图交代清楚：部件藏在哪一侧、安装前后的相对位置、某一步到底移动了什么。读者能自己转一下模型，再按步骤观察变化，往往更容易理解。</p>
+<p>这次给博客增加了一个 3D 文章组件。模型和渲染库跟着 Hexo 一起生成静态文件，GitHub Pages 就能托管；读者点击后再加载，可以在步骤之间切换视角、查看标注和装配过程。下面记录从基础渲染到分步演示的接入方法。</p>
+<span id="more"></span>
+
+<h2 id="先看一个可以操作的例子"><a href="#先看一个可以操作的例子" class="headerlink" title="先看一个可以操作的例子"></a>先看一个可以操作的例子</h2><p>点击「加载 3D 模型」，然后依次查看三个步骤。拖动模型可以旋转，滚轮或双指手势可以缩放；点击「重置本步视角」可以回到当前步骤预设的观察位置。</p>
+<section class="model3d" data-model3d="{&quot;src&quot;:&quot;&#x2F;models&#x2F;assembly-demo.glb&quot;,&quot;title&quot;:&quot;从分解状态到完成装配&quot;,&quot;alt&quot;:&quot;一个由米色底座、绿色电路板与砖红色上盖组成的简化装配模型&quot;,&quot;poster&quot;:&quot;&#x2F;models&#x2F;assembly-demo-poster.svg&quot;,&quot;caption&quot;:&quot;拖动旋转 · 滚轮或双指缩放&quot;,&quot;cameraOrbit&quot;:&quot;35deg 65deg 105%&quot;,&quot;cameraTarget&quot;:&quot;0m 1.1m 0m&quot;,&quot;fieldOfView&quot;:&quot;auto&quot;,&quot;animation&quot;:&quot;Assembly&quot;,&quot;steps&quot;:[{&quot;title&quot;:&quot;辨认部件&quot;,&quot;description&quot;:&quot;先观察底座、电路板和上盖的位置。旋转模型，可以看到电路板下方的金色支撑柱。&quot;,&quot;cameraOrbit&quot;:&quot;35deg 65deg 105%&quot;,&quot;cameraTarget&quot;:&quot;0m 1.1m 0m&quot;,&quot;fieldOfView&quot;:&quot;auto&quot;,&quot;animation&quot;:&quot;Assembly&quot;,&quot;time&quot;:0,&quot;hotspot&quot;:{&quot;position&quot;:&quot;0m 1.4m 0.9m&quot;,&quot;normal&quot;:&quot;0m 1m 0m&quot;,&quot;label&quot;:&quot;电路板&quot;}},{&quot;title&quot;:&quot;安装电路板&quot;,&quot;description&quot;:&quot;电路板沿竖直方向落到支撑柱上。切到侧面，观察底座和板底之间预留的空间。&quot;,&quot;cameraOrbit&quot;:&quot;25deg 65deg 90%&quot;,&quot;cameraTarget&quot;:&quot;0m 0.65m 0m&quot;,&quot;fieldOfView&quot;:&quot;auto&quot;,&quot;animation&quot;:&quot;Assembly&quot;,&quot;time&quot;:1,&quot;hotspot&quot;:{&quot;position&quot;:&quot;-1.1m 0.4m 0.7m&quot;,&quot;normal&quot;:&quot;0m 1m 0m&quot;,&quot;label&quot;:&quot;支撑柱&quot;}},{&quot;title&quot;:&quot;合上上盖&quot;,&quot;description&quot;:&quot;上盖落下，装配完成。可以回到任意一步，对比结构变化。这个模型只用于演示交互，并非真实硬件的安装指南。&quot;,&quot;cameraOrbit&quot;:&quot;-35deg 55deg 75%&quot;,&quot;cameraTarget&quot;:&quot;0m 0.5m 0m&quot;,&quot;fieldOfView&quot;:&quot;auto&quot;,&quot;animation&quot;:&quot;Assembly&quot;,&quot;time&quot;:2,&quot;hotspot&quot;:{&quot;position&quot;:&quot;0m 1m 0m&quot;,&quot;normal&quot;:&quot;0m 1m 0m&quot;,&quot;label&quot;:&quot;通风上盖&quot;}}]}" aria-label="从分解状态到完成装配"><header class="model3d-heading"><span>互动模型 / 3D</span><strong>从分解状态到完成装配</strong><span data-model3d-count>01 / 03</span></header><div class="model3d-body"><div class="model3d-stage"><model-viewer alt="一个由米色底座、绿色电路板与砖红色上盖组成的简化装配模型" camera-controls touch-action="pan-y" interaction-prompt="none" shadow-intensity="1"></model-viewer><div class="model3d-cover"><img class="no-lazy" src="&#x2F;models&#x2F;assembly-demo-poster.svg" alt="一个由米色底座、绿色电路板与砖红色上盖组成的简化装配模型" loading="lazy"><button type="button" class="button button-ink" data-model3d-load hidden>加载 3D 模型</button><noscript>启用 JavaScript 后可交互查看模型，步骤说明仍可阅读。</noscript></div><button type="button" class="model3d-reset" data-model3d-reset hidden>↺ 重置本步视角</button></div><div class="model3d-guide"><ol class="model3d-steps"><li class="is-active"><button type="button" data-model3d-step="0" aria-current="step" disabled><span>01</span>辨认部件</button><p>先观察底座、电路板和上盖的位置。旋转模型，可以看到电路板下方的金色支撑柱。</p></li><li><button type="button" data-model3d-step="1" disabled><span>02</span>安装电路板</button><p>电路板沿竖直方向落到支撑柱上。切到侧面，观察底座和板底之间预留的空间。</p></li><li><button type="button" data-model3d-step="2" disabled><span>03</span>合上上盖</button><p>上盖落下，装配完成。可以回到任意一步，对比结构变化。这个模型只用于演示交互，并非真实硬件的安装指南。</p></li></ol><nav class="model3d-controls" aria-label="模型演示步骤" hidden><button type="button" data-model3d-prev disabled>← 上一步</button><button type="button" data-model3d-next>下一步 →</button></nav></div></div><footer class="model3d-footer"><span role="status" aria-live="polite" data-model3d-status>点击加载后，可旋转和缩放模型。</span><a href="&#x2F;models&#x2F;assembly-demo.glb" download>下载模型 ↗</a></footer></section>
+
+<p>这个例子里有两个不同的变化：相机在换观察角度，模型本身也在执行装配动作。前者靠相机参数，后者靠模型文件里事先制作好的动画。</p>
+<h2 id="选择工具和模型格式"><a href="#选择工具和模型格式" class="headerlink" title="选择工具和模型格式"></a>选择工具和模型格式</h2><p>这里采用 <a target="_blank" rel="noopener" href="https://modelviewer.dev/">model-viewer</a>，它以 Web Component 的方式提供模型展示能力，页面里可以直接使用 <code>&lt;model-viewer&gt;</code> 元素。对于展示已有模型、切换视角和控制已有动画的文章，这样接入比较直接。</p>
+<p>如果文章需要在运行时创建大量物体、模拟物理碰撞，或者让代码算法持续改变三维场景，就需要评估 Three.js 等更底层的方案。本文先解决「把已有的模型放进文章，并组织成可交互的步骤」。</p>
+<p>准备模型时，优先使用 <code>.glb</code>。它是 glTF 的二进制容器，可以把几何、材质、动画和贴图打包到一个文件中，适合随文章托管；<code>.gltf</code> 也能使用，但要检查它引用的 <code>.bin</code> 和贴图是否一起上传。model-viewer 的<a target="_blank" rel="noopener" href="https://modelviewer.dev/examples/loading/">格式与加载示例</a>包含了这两种格式的用法。</p>
+<p>本站把资源放在站点的 <code>source/</code> 下：</p>
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">source/
+├── models/
+│   ├── assembly-demo.glb
+│   └── assembly-demo-poster.svg
+├── 3d-demo/
+│   └── index.md
+└── _posts/
+    └── 前端/
+        └── 在Hexo博客中渲染3D模型.md<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>构建后，模型对应的访问路径就是 <code>/models/assembly-demo.glb</code>。本例的模型是原创简化几何，没有外部贴图，大小约 6 KB。模型和动作需要自行制作或使用有适当授权的素材，组件负责把它们展示出来。</p>
+<h2 id="从最小的渲染接入开始"><a href="#从最小的渲染接入开始" class="headerlink" title="从最小的渲染接入开始"></a>从最小的渲染接入开始</h2><p>先安装渲染库。本文固定使用与本站实现一致的 <code>4.4.0</code>：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">npm</span> <span class="token function">install</span> --save-exact @google/model-viewer@4.4.0<span aria-hidden="true" class="line-numbers-rows"><span></span></span></code></pre>
+
+<p>接着，让 Hexo 把 npm 包中的浏览器构建产物复制到生成目录。这样部署时不必上传整个 <code>node_modules</code>，读者访问文章时也不用连接公共 CDN 下载渲染库。</p>
+<p>可以在主题的 <code>scripts/</code> 目录中注册下面的生成器。本站已经把它放进 <code>themes/hexo-theme-gugu-post/scripts/tag/model3d.js</code>，与文章标签一起维护：</p>
+<pre class="line-numbers language-javascript" data-language="javascript"><code class="language-javascript"><span class="token keyword">const</span> <span class="token punctuation">&#123;</span> createReadStream <span class="token punctuation">&#125;</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'fs'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">const</span> <span class="token punctuation">&#123;</span> dirname<span class="token punctuation">,</span> join <span class="token punctuation">&#125;</span> <span class="token operator">=</span> <span class="token function">require</span><span class="token punctuation">(</span><span class="token string">'path'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+
+hexo<span class="token punctuation">.</span>extend<span class="token punctuation">.</span>generator<span class="token punctuation">.</span><span class="token function">register</span><span class="token punctuation">(</span><span class="token string">'postal-model3d'</span><span class="token punctuation">,</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token punctuation">&#123;</span>
+  <span class="token keyword">const</span> bundle <span class="token operator">=</span> require<span class="token punctuation">.</span><span class="token function">resolve</span><span class="token punctuation">(</span><span class="token string">'@google/model-viewer/dist/model-viewer.min.js'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+  <span class="token keyword">return</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">&#123;</span>
+      <span class="token literal-property property">path</span><span class="token operator">:</span> <span class="token string">'post-office/model-viewer.min.js'</span><span class="token punctuation">,</span>
+      <span class="token function-variable function">data</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">createReadStream</span><span class="token punctuation">(</span>bundle<span class="token punctuation">)</span>
+    <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+    <span class="token punctuation">&#123;</span>
+      <span class="token literal-property property">path</span><span class="token operator">:</span> <span class="token string">'post-office/model-viewer.LICENSE.txt'</span><span class="token punctuation">,</span>
+      <span class="token function-variable function">data</span><span class="token operator">:</span> <span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token operator">=></span> <span class="token function">createReadStream</span><span class="token punctuation">(</span><span class="token function">join</span><span class="token punctuation">(</span><span class="token function">dirname</span><span class="token punctuation">(</span>bundle<span class="token punctuation">)</span><span class="token punctuation">,</span> <span class="token string">'..'</span><span class="token punctuation">,</span> <span class="token string">'LICENSE'</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token punctuation">&#125;</span>
+  <span class="token punctuation">]</span><span class="token punctuation">;</span>
+<span class="token punctuation">&#125;</span><span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>生成器返回的 <code>path</code> 是输出路径，<code>data</code> 提供文件内容。这里用函数创建读取流，属于 Hexo 官方<a target="_blank" rel="noopener" href="https://hexo.io/api/generator">生成器 API</a>支持的资源复制方式，也把渲染库的许可证一并保留。</p>
+<p>仅验证基础渲染时，可以在开启原生 HTML 渲染的 Markdown 文章中插入下面的内容：</p>
+<pre class="line-numbers language-markup" data-language="markup"><code class="language-markup"><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>script</span> <span class="token attr-name">type</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>module<span class="token punctuation">"</span></span> <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/post-office/model-viewer.min.js<span class="token punctuation">"</span></span><span class="token punctuation">></span></span><span class="token script"></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>script</span><span class="token punctuation">></span></span>
+
+<span class="token tag"><span class="token tag"><span class="token punctuation">&lt;</span>model-viewer</span>
+  <span class="token attr-name">src</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>/models/assembly-demo.glb<span class="token punctuation">"</span></span>
+  <span class="token attr-name">alt</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>底座、电路板和上盖的分解结构<span class="token punctuation">"</span></span>
+  <span class="token attr-name">camera-controls</span>
+  <span class="token attr-name">touch-action</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>pan-y<span class="token punctuation">"</span></span>
+  <span class="token attr-name">shadow-intensity</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span>1<span class="token punctuation">"</span></span>
+  <span class="token special-attr"><span class="token attr-name">style</span><span class="token attr-value"><span class="token punctuation attr-equals">=</span><span class="token punctuation">"</span><span class="token value css language-css"><span class="token property">display</span><span class="token punctuation">:</span> block<span class="token punctuation">;</span> <span class="token property">width</span><span class="token punctuation">:</span> 100%<span class="token punctuation">;</span> <span class="token property">height</span><span class="token punctuation">:</span> 400px<span class="token punctuation">;</span></span><span class="token punctuation">"</span></span></span>
+<span class="token punctuation">></span></span><span class="token tag"><span class="token tag"><span class="token punctuation">&lt;/</span>model-viewer</span><span class="token punctuation">></span></span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p><code>camera-controls</code> 开启交互，显式的高度给渲染区域留出空间。<code>touch-action=&quot;pan-y&quot;</code> 允许手机用户从模型区域继续上下滚动文章，横向开始的拖动可以操作模型，具体交互规则见官方<a target="_blank" rel="noopener" href="https://modelviewer.dev/examples/stagingandcameras/">相机控制说明</a>。</p>
+<p>这里的根路径适用于本站这样的域名根目录部署。如果博客部署在 <code>/blog/</code> 等子目录，需要同时处理脚本和模型的路径；在 EJS 模板里可以用 <code>url_for</code> 生成带站点前缀的地址。后面的本站标签组件会对模型地址执行这一步。</p>
+<h2 id="封装成可在文章中复用的标签"><a href="#封装成可在文章中复用的标签" class="headerlink" title="封装成可在文章中复用的标签"></a>封装成可在文章中复用的标签</h2><p>基础渲染能工作后，下一步是让写文章更方便。我把参数集中到一个 JSON 对象中，用 Hexo 的块标签承载，避免每篇文章重复编写按钮、状态提示和事件监听。</p>
+<p>在已经接入该组件的 Gugu Post 主题中，最简单的写法是：</p>
+
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">&#123;% model3d %&#125;
+&#123;
+  "src": "/models/assembly-demo.glb",
+  "title": "观察装配结构",
+  "alt": "底座、电路板和上盖的分解模型",
+  "poster": "/models/assembly-demo-poster.svg"
+&#125;
+&#123;% endmodel3d %&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+
+<p>没有 <code>steps</code> 时，它就是一个可自由观察的模型。Hexo 标签插件通过 <code>hexo.extend.tag.register</code> 注册，带结束标签的形式需要设置 <code>ends: true</code>，这是<a target="_blank" rel="noopener" href="https://hexo.io/api/tag">标签 API</a>提供的能力。</p>
+<p>构建期间，标签插件解析 JSON、校验字段，再生成模型容器和按钮。浏览器脚本从容器的 <code>data-model3d</code> 属性读取配置，接管加载、步骤切换和模型控制。序列化进 HTML 属性的内容需要转义，步骤说明则作为纯文本处理。</p>
+<p>完整实现分布在以下文件中：</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>职责</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>themes/hexo-theme-gugu-post/scripts/tag/model3d.js</code></td>
+<td>标签注册、参数校验、HTML 输出、渲染库资源生成</td>
+</tr>
+<tr>
+<td><code>themes/hexo-theme-gugu-post/source/post-office/model3d.js</code></td>
+<td>点击加载、相机与动画控制、标注、加载失败重试</td>
+</tr>
+<tr>
+<td><code>themes/hexo-theme-gugu-post/source/post-office/model3d.css</code></td>
+<td>模型区域、步骤列表、手机布局、主题配色</td>
+</tr>
+<tr>
+<td><code>themes/hexo-theme-gugu-post/layout/_postal/article.ejs</code></td>
+<td>检查文章是否含有模型组件，并引入对应 CSS 和脚本</td>
+</tr>
+</tbody></table>
+<p>如果迁移到其他主题，可以先完成上一节的基础渲染，再移植这些文件中的标签和交互。组件生成的 HTML 结构需要与浏览器脚本的选择器一致，CSS 中的颜色变量也要映射到目标主题；只复制标签名称并不会自动获得完整组件。</p>
+<p>写介绍 Hexo 标签的文章时，还要区分「运行示例」和「显示源码」：真正的演示直接使用标签；展示标签写法的代码块用 Hexo 的 <code>raw</code> &#x2F; <code>endraw</code> 标签包起来，让示例以文本保留。</p>
+<h2 id="用视角、动画和标注组织步骤"><a href="#用视角、动画和标注组织步骤" class="headerlink" title="用视角、动画和标注组织步骤"></a>用视角、动画和标注组织步骤</h2><h3 id="只切换观察角度"><a href="#只切换观察角度" class="headerlink" title="只切换观察角度"></a>只切换观察角度</h3><p>一个静态模型也能配步骤。例如，第一步看正面，第二步看顶部，每一步附上对应的观察说明：</p>
+
+<pre class="line-numbers language-text" data-language="text"><code class="language-text">&#123;% model3d %&#125;
+&#123;
+  "src": "/models/assembly-demo.glb",
+  "title": "从两个角度观察结构",
+  "steps": [
+    &#123;
+      "title": "正面观察",
+      "description": "查看三个部件的上下关系。",
+      "cameraOrbit": "0deg 70deg 105%"
+    &#125;,
+    &#123;
+      "title": "顶部观察",
+      "description": "查看上盖的通风槽。",
+      "cameraOrbit": "0deg 15deg 105%"
+    &#125;
+  ]
+&#125;
+&#123;% endmodel3d %&#125;<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+
+<p><code>cameraOrbit</code> 对应原生的 <code>camera-orbit</code>，三个值依次是水平角、从竖直向下方向量起的极角、观察距离。因此第二个角接近 <code>0deg</code> 时更接近俯视，接近 <code>90deg</code> 时更接近水平观察。<code>cameraTarget</code> 用于指定相机围绕哪个位置观察，适合把注意力移到局部；参数定义见 <a target="_blank" rel="noopener" href="https://modelviewer.dev/docs/">model-viewer API</a>。</p>
+<h3 id="让模型跟着步骤移动"><a href="#让模型跟着步骤移动" class="headerlink" title="让模型跟着步骤移动"></a>让模型跟着步骤移动</h3><p>展示拆装动作，需要在 Blender 等工具中提前制作并导出动画。开头的演示使用一段名为 <code>Assembly</code> 的动画：</p>
+<table>
+<thead>
+<tr>
+<th>动画时间</th>
+<th>模型状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>0</code> 秒</td>
+<td>三个部件分开</td>
+</tr>
+<tr>
+<td><code>1</code> 秒</td>
+<td>电路板落到支撑柱上</td>
+</tr>
+<tr>
+<td><code>2</code> 秒</td>
+<td>上盖落下，装配完成</td>
+</tr>
+</tbody></table>
+<p>在组件配置中给出动画名称，再为每步指定 <code>time</code>，就能把文章步骤映射到动画中的状态：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"src"</span><span class="token operator">:</span> <span class="token string">"/models/assembly-demo.glb"</span><span class="token punctuation">,</span>
+  <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"分步装配"</span><span class="token punctuation">,</span>
+  <span class="token property">"animation"</span><span class="token operator">:</span> <span class="token string">"Assembly"</span><span class="token punctuation">,</span>
+  <span class="token property">"steps"</span><span class="token operator">:</span> <span class="token punctuation">[</span>
+    <span class="token punctuation">&#123;</span> <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"观察部件"</span><span class="token punctuation">,</span> <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"确认部件位置。"</span><span class="token punctuation">,</span> <span class="token property">"time"</span><span class="token operator">:</span> <span class="token number">0</span> <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+    <span class="token punctuation">&#123;</span> <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"安装电路板"</span><span class="token punctuation">,</span> <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"将电路板放到支撑柱上。"</span><span class="token punctuation">,</span> <span class="token property">"time"</span><span class="token operator">:</span> <span class="token number">1</span> <span class="token punctuation">&#125;</span><span class="token punctuation">,</span>
+    <span class="token punctuation">&#123;</span> <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"合上上盖"</span><span class="token punctuation">,</span> <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"检查装配后的结构。"</span><span class="token punctuation">,</span> <span class="token property">"time"</span><span class="token operator">:</span> <span class="token number">2</span> <span class="token punctuation">&#125;</span>
+  <span class="token punctuation">]</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>把这个 JSON 放进同样的 <code>model3d</code> 块标签中即可。<code>animation</code> 的名称要和文件里的动画片段一致，可以通过 model-viewer 的 <code>availableAnimations</code> 查看；<code>currentTime</code> 用秒表示当前时间点。这些控制方式见官方<a target="_blank" rel="noopener" href="https://modelviewer.dev/examples/animation/">动画示例</a>。</p>
+<p>本站组件会暂停模型，再把 <code>currentTime</code> 设到步骤对应的位置；同一动画的不同步骤之间，用 <code>requestAnimationFrame</code> 在两个时间点间过渡。切换得很快时，用递增的版本号取消旧过渡，避免上一步的动画继续覆盖当前状态。启用系统「减少动态效果」时，直接切到目标状态。</p>
+<p>还有一个边界细节：循环动画在恰好等于总时长的位置采样，可能回到第一帧。组件把超出范围的时间限制在末尾之前一个很小的量，保留完成状态：</p>
+<pre class="line-numbers language-javascript" data-language="javascript"><code class="language-javascript"><span class="token keyword">const</span> endTime <span class="token operator">=</span> Math<span class="token punctuation">.</span><span class="token function">min</span><span class="token punctuation">(</span>
+  step<span class="token punctuation">.</span>time <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">,</span>
+  Math<span class="token punctuation">.</span><span class="token function">max</span><span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">,</span> <span class="token punctuation">(</span>viewer<span class="token punctuation">.</span>duration <span class="token operator">||</span> <span class="token number">0</span><span class="token punctuation">)</span> <span class="token operator">-</span> <span class="token number">1e-6</span><span class="token punctuation">)</span>
+<span class="token punctuation">)</span><span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span></span></code></pre>
+
+<h3 id="标记当前步骤关注的部位"><a href="#标记当前步骤关注的部位" class="headerlink" title="标记当前步骤关注的部位"></a>标记当前步骤关注的部位</h3><p>在某一步中加入 <code>hotspot</code>，可以给相应位置加一个文字标注：</p>
+<pre class="line-numbers language-json" data-language="json"><code class="language-json"><span class="token punctuation">&#123;</span>
+  <span class="token property">"title"</span><span class="token operator">:</span> <span class="token string">"安装电路板"</span><span class="token punctuation">,</span>
+  <span class="token property">"description"</span><span class="token operator">:</span> <span class="token string">"对齐底座上的支撑柱。"</span><span class="token punctuation">,</span>
+  <span class="token property">"cameraTarget"</span><span class="token operator">:</span> <span class="token string">"0m 0.65m 0m"</span><span class="token punctuation">,</span>
+  <span class="token property">"hotspot"</span><span class="token operator">:</span> <span class="token punctuation">&#123;</span>
+    <span class="token property">"position"</span><span class="token operator">:</span> <span class="token string">"-1.1m 0.4m 0.7m"</span><span class="token punctuation">,</span>
+    <span class="token property">"normal"</span><span class="token operator">:</span> <span class="token string">"0m 1m 0m"</span><span class="token punctuation">,</span>
+    <span class="token property">"label"</span><span class="token operator">:</span> <span class="token string">"支撑柱"</span>
+  <span class="token punctuation">&#125;</span>
+<span class="token punctuation">&#125;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></span></code></pre>
+
+<p>这是 <code>steps</code> 数组中一个步骤对象的内容。<code>position</code> 是模型坐标系中的位置，<code>normal</code> 表示标注的朝向，<code>label</code> 是文字。坐标可以在<a target="_blank" rel="noopener" href="https://modelviewer.dev/editor/">官方编辑器</a>中调整后复制。</p>
+<p>本站组件在动画过渡结束后显示该步骤的固定位置标注，因此要填对应状态下的坐标。如果要让标注在动作过程中始终贴着部件移动，还需要扩展为基于表面的动态标注；官方<a target="_blank" rel="noopener" href="https://modelviewer.dev/examples/annotations/">标注示例</a>介绍了 <code>data-surface</code> 的用法。</p>
+<h2 id="加载策略与阅读体验"><a href="#加载策略与阅读体验" class="headerlink" title="加载策略与阅读体验"></a>加载策略与阅读体验</h2><p>模型只应该在读者需要时占用资源。本站的做法分成两层：文章模板只有发现模型组件时，才引入 <code>model3d.css</code> 和负责交互的小脚本；大型渲染库和模型文件则在读者点击「加载 3D 模型」后再请求。</p>
+<p>浏览器端的核心顺序是：</p>
+<pre class="line-numbers language-javascript" data-language="javascript"><code class="language-javascript"><span class="token keyword">await</span> <span class="token keyword">import</span><span class="token punctuation">(</span>runtimeURL<span class="token punctuation">)</span><span class="token punctuation">;</span>
+<span class="token keyword">await</span> customElements<span class="token punctuation">.</span><span class="token function">whenDefined</span><span class="token punctuation">(</span><span class="token string">'model-viewer'</span><span class="token punctuation">)</span><span class="token punctuation">;</span>
+viewer<span class="token punctuation">.</span>src <span class="token operator">=</span> modelURL<span class="token punctuation">;</span><span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>这里的 <code>runtimeURL</code> 来自当前脚本地址，<code>modelURL</code> 来自文章配置。为模型元素设置 <code>src</code> 之前，先给读者展示封面与文字说明；多个模型共用一次渲染库加载，各自保存当前步骤。</p>
+<p>手机布局把步骤放到模型下方，避免左右两栏挤占观察空间。步骤说明先由 Hexo 输出，关闭 JavaScript 时仍能阅读全部步骤，也能通过下载链接获取模型。模型较大时，可以先减小贴图尺寸、删掉不需要的几何和动画，再评估进一步压缩。</p>
+<p>自托管渲染库后，还要留意压缩资源的依赖。Draco 和 KTX2 模型可能额外请求解码器；如果需要避免访问默认外部解码服务，还要托管解码器并在加载模型前配置 <code>dracoDecoderLocation</code> 或 <code>ktx2TranscoderLocation</code>。具体配置见官方<a target="_blank" rel="noopener" href="https://modelviewer.dev/examples/loading/">加载说明</a>。本站这个演示没有使用这些压缩扩展。</p>
+<h2 id="调试时容易遇到的问题"><a href="#调试时容易遇到的问题" class="headerlink" title="调试时容易遇到的问题"></a>调试时容易遇到的问题</h2><table>
+<thead>
+<tr>
+<th>现象</th>
+<th>优先检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>模型地址返回 404</td>
+<td>文件是否放进 <code>source/models/</code>，大小写是否一致，子目录部署是否带上路径前缀</td>
+</tr>
+<tr>
+<td>显示空白或尺寸异常</td>
+<td>先给模型元素明确高度，再用官方编辑器确认模型能否打开、相机位置是否合适</td>
+</tr>
+<tr>
+<td>外部模型加载被浏览器拦截</td>
+<td>HTTPS 页面是否引用了 HTTP 资源，远程服务是否允许 CORS</td>
+</tr>
+<tr>
+<td>glTF 有结构却缺贴图</td>
+<td><code>.gltf</code> 引用的图片和 <code>.bin</code> 是否都部署，引用路径是否保持正确</td>
+</tr>
+<tr>
+<td>步骤改变了视角，部件却没有移动</td>
+<td>模型是否真的包含动画，<code>animation</code> 名称是否正确，<code>time</code> 是否落在动作发生的区间</td>
+</tr>
+<tr>
+<td>只有压缩模型打不开</td>
+<td>查看网络面板里的 Draco &#x2F; KTX2 解码器请求是否失败</td>
+</tr>
+<tr>
+<td>JSON 导致 Hexo 构建失败</td>
+<td>使用双引号，移除注释与末尾逗号，检查 <code>steps</code> 是否为数组</td>
+</tr>
+</tbody></table>
+<p>这次接入还遇到一个实际问题：模型第一次请求失败后，渲染器会记住已经尝试过的 URL，直接重复赋相同的地址可能无法重新加载。本站在重试时改变 URL 的片段标识，让渲染器使用新的缓存键；片段不会发送给 HTTP 服务，因此保留了原来的资源地址和查询参数。验证时除了测试 404 提示，也测试了资源恢复后重新加载成功。</p>
+<h2 id="在本地预览与发布"><a href="#在本地预览与发布" class="headerlink" title="在本地预览与发布"></a>在本地预览与发布</h2><p>完成接入后，在博客根目录运行：</p>
+<pre class="line-numbers language-bash" data-language="bash"><code class="language-bash"><span class="token function">npm</span> run c
+<span class="token function">npm</span> run g
+<span class="token function">npm</span> run s<span aria-hidden="true" class="line-numbers-rows"><span></span><span></span><span></span></span></code></pre>
+
+<p>前两步清理缓存并生成 <code>public/</code>，第三步启动本地预览。可以打开本文，或者访问单独的 <a href="/3d-demo/">3D 实验页</a> 检查交互。源码展示应当保持为代码，真正的示例才会出现模型区域。</p>
+<p>发布时继续走博客原有的静态站点流程，把构建产物连同模型文件一起部署即可。本站已核对桌面与手机布局、前后步骤切换、自由观察模式、同页多个模型、加载失败与恢复，并确认普通文章不会引入 3D 组件脚本。</p>
+</div>
+      
+        <div class="article-credit"><span>作者 Ryo</span><a target="_blank" href="https://creativecommons.org/licenses/by-nc-nd/4.0/" rel="license noopener">CC BY-NC-ND 4.0</a><button class="text-link" type="button" data-copy-url hidden>复制文章链接</button></div>
+      
+      
+
+  <section class="newsletter-card newsletter-article" aria-labelledby="newsletter-title-article">
+    <div class="newsletter-heading">
+      <span class="newsletter-seal" aria-hidden="true"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+</span>
+      <div><p class="newsletter-kicker">邮局投递服务</p><h2 id="newsletter-title-article">新文章，寄给你</h2></div>
+    </div>
+    <p class="newsletter-description">把新的开发手记送进收件箱，按天汇总，有更新才寄。</p>
+    <form class="newsletter-form" action="https://api.follow.it/subscription-form/anZsbXFQR0Z6TytiQ0lyVGdwU0NZdXN3VFVqWnIwTlE4eGdlcEVwelR6U0VaTDRGZGZlTjc3cDlwQXpKTUZzSmNBQTN6QU9xajZIczRTZmZJaUUwelpOR3dPcG9OVWw3YUh4dWNwUW1ZWnNPak5zdklKWXBQbzdHM2kxV09ubm98dnNqdDRTQ2c0QjB2cy9PR3o3ZGZYeEJzWEpGK1hzbzJlRGJINzE0dDNGUT0=/8" method="post" accept-charset="UTF-8">
+      <label for="newsletter-email-article">邮箱地址</label>
+      <div class="newsletter-fields">
+        <input id="newsletter-email-article" name="email" type="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="you@example.com" required aria-describedby="newsletter-note-article">
+        <button class="button button-ink" type="submit">订阅来信 <svg class="icon" aria-hidden="true" focusable="false"><use href="#i-plane"/></svg>
+</button>
+      </div>
+    </form>
+    <p class="newsletter-note" id="newsletter-note-article">提交后前往 follow.it 完成订阅，并到邮箱点击确认链接。每封更新邮件都可退订。</p>
+    <p class="newsletter-provider">邮件服务由 <a target="_blank" href="https://follow.it/ryo?leanpub" rel="external noopener">follow.it</a> 提供 · <a target="_blank" href="https://follow.it/info/privacy" rel="external noopener">隐私说明</a></p>
+  </section>
+
+
+      
+        <nav class="article-neighbours" aria-label="相邻文章">
+          <a href="/2026/12/07/wang-luo/auth-session-jwt-bff/"><small>上一篇</small><strong>图解登录态：Session、JWT、双 Token 与 BFF 怎么选</strong></a>
+        
+          <a href="/2026/11/27/gong-ju/qi-ta/ru-he-shi-yong-obsidian-pei-he-hexo/"><small>下一篇</small><strong>如何使用 Obsidian 配合 Hexo</strong></a>
+        </nav>
+      
+      
+        <details class="comments" data-comment-src="https://utteranc.es/client.js" data-repo="SaebaRyoo/SaebaRyoo.github.io" data-term="pathname" data-light="github-light" data-dark="github-dark">
+          <summary>读者回信</summary>
+          <div class="comment-mount"></div><a class="text-link" target="_blank" rel="noopener" href="https://github.com/SaebaRyoo/SaebaRyoo.github.io/issues">在 GitHub 查看讨论</a>
+        </details>
+      
+    </div>
+  </div>
+</article>
+
+<script defer src="/post-office/model3d.js"></script>
+
+<dialog class="image-dialog" aria-label="查看原图"><form method="dialog"><button class="icon-btn" aria-label="关闭原图"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+</button></form><img alt=""></dialog>
+
+</main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="footer-signature" href="/"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-mail"/></svg>
+ 咕嘎邮便局 <span>·</span> Ryo</a>
+      <nav aria-label="页脚导航">
+        <a target="_blank" rel="noopener" href="https://github.com/SaebaRyoo">GitHub</a>
+        <a href="/subscribe/">邮箱订阅</a>
+        <a href="/rss.xml">RSS 订阅</a>
+        <a href="/tags/">标签</a>
+        <a href="/visualization-layout/">可视化实验</a>
+        <a href="/3d-demo/">3D 实验</a>
+        <a href="#main-content">回到顶部</a>
+      </nav>
+    </div>
+  </footer>
+  <dialog id="mail-search" class="search-dialog" aria-labelledby="search-title" data-index="/search.xml">
+  <header class="dialog-head">
+    <h2 id="search-title">搜索来信</h2>
+    <form method="dialog"><button class="icon-btn" aria-label="关闭搜索"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-close"/></svg>
+</button></form>
+  </header>
+  <label class="search-field"><svg class="icon" aria-hidden="true" focusable="false"><use href="#i-search"/></svg>
+<input type="search" name="q" aria-label="搜索文章标题、标签或正文" placeholder="输入标题、标签或正文关键词" autocomplete="off"></label>
+  <p class="search-status" role="status" aria-live="polite">输入关键词查找文章。</p>
+  <ul class="search-results"></ul>
+</dialog>
+
+</body>
+</html>
