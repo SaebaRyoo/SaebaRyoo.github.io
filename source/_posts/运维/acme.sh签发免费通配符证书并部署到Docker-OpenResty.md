@@ -84,12 +84,36 @@ acme.sh --set-default-ca --server zerossl
 
 ## 4. 阿里云：先准备一个只懂 DNS 的 RAM 子账号
 
-DNS-01 验证需要 acme.sh 调用域名服务商的 API 去增删 TXT 记录，所以需要 AccessKey。
+上一步拿到的 EAB 凭证用来注册 ZeroSSL 账户。到了 DNS-01 验证这一步，`acme.sh` 要在阿里云上给 `_acme-challenge.ibuy.xin` 添加 TXT 记录，验证完再删掉。这里用的是阿里云的 AccessKey。
 
-不建议用主账号。登录阿里云 RAM 控制台，建一个子用户，勾选"编程访问"，然后：
+别把主账号的 AccessKey 放到服务器上。给 `acme.sh` 单独建一个 RAM 用户，授权范围限定到这次要签证书的域名。
 
-- 简单做法：授予 `AliyunDNSFullAccess`；
-- 更稳妥：自定义策略，只给 DNS 记录的增删查权限：
+### 4.1 创建 RAM 用户，保存 AccessKey
+
+1. 用管理 `ibuy.xin` 解析的阿里云主账号或有 RAM 管理权限的账号，登录 [RAM 控制台](https://ram.console.aliyun.com/)。
+2. 左侧点 **身份管理** → **用户** → **创建用户**。登录名称填 `acme-dns`，显示名称可以填「证书自动续期」，方便以后认出来。
+3. 在「访问方式」里只勾选 **使用永久 AccessKey 访问**。旧教程里说的「编程访问」就是这一项。脚本只需要调 API，「控制台访问」留空。
+4. 勾选「我确认必须创建 AccessKey」，点「确定」，按页面提示完成安全验证。
+
+先别关结果页。**AccessKey Secret 只在创建时显示一次**，把下面两项一起保存到密码管理器里，第 5 节要用。
+
+| 阿里云返回的字段 | 对应的环境变量 |
+| --- | --- |
+| AccessKey ID | `Ali_Key` |
+| AccessKey Secret | `Ali_Secret` |
+
+如果用户已经建好了，但当时没创建密钥，点进 `acme-dns` → **凭证管理** → **AccessKey** → **创建 AccessKey** 就行。关掉页面后没保存 Secret，也得在这里重新创建一对。确认新密钥可用后，记得停用旧密钥。密钥和下载的 CSV 文件都不要提交到 Git。
+
+### 4.2 只授权一个域名
+
+刚建好的 RAM 用户默认没有权限。直接给它 `AliyunDNSFullAccess` 虽然省事，账号下其他域名的解析也能跟着改。这里用一条自定义策略，把范围缩到 `ibuy.xin`。
+
+先记下**域名所属的阿里云主账号 ID**。用主账号登录后，鼠标移到右上角头像上就能看到。这个数字和刚才的 AccessKey ID 很容易填混。
+
+在 RAM 控制台左侧点 **权限管理** → **权限策略** → **创建权限策略** → **脚本编辑**。把下面的 JSON 粘进去，替换两处内容。
+
+- `YOUR_ACCOUNT_ID` 换成刚才记下的主账号 ID。
+- `ibuy.xin` 换成你在云解析 DNS 里管理的域名。即使要签的是 `*.ibuy.xin`，这里也填 `ibuy.xin`，不带星号。
 
 ```json
 {
@@ -98,18 +122,29 @@ DNS-01 验证需要 acme.sh 调用域名服务商的 API 去增删 TXT 记录，
     {
       "Effect": "Allow",
       "Action": [
-        "alidns:DescribeDomains",
         "alidns:DescribeDomainRecords",
         "alidns:AddDomainRecord",
         "alidns:DeleteDomainRecord"
       ],
-      "Resource": "*"
+      "Resource": "acs:alidns:*:YOUR_ACCOUNT_ID:domain/ibuy.xin"
     }
   ]
 }
 ```
 
-创建完成后保存 AccessKey ID 和 AccessKey Secret。**这两个东西等于域名解析的控制权，不要提交到 Git。**
+点「确定」，策略名称填 `AcmeDnsIbuyXin`，保存。
+
+这三个操作对应 [dns_ali.sh](https://github.com/acmesh-official/acme.sh/blob/master/dnsapi/dns_ali.sh) 里的查询、添加和删除解析记录。要注意，阿里云的[授权粒度是域名](https://help.aliyun.com/zh/dns/alibaba-cloud-dns-custom-permission-policy-reference-dns)。虽然签证书只用到 TXT 记录，这对密钥也能增删 `ibuy.xin` 下的其他记录，比如官网的 A 记录。
+
+### 4.3 把策略授给刚才的用户
+
+**保存策略后还差一步。** 回到 **身份管理** → **用户**，找到 `acme-dns`，点右侧的「新增授权」。
+
+1. 资源范围选「账号级别」，授权主体确认是 `acme-dns`。具体能操作哪个域名，已经在上面那行 `Resource` 里限定了。
+2. 切到「自定义策略」，搜索并勾选 `AcmeDnsIbuyXin`。如果搜不到，先看看是不是还停在「系统策略」里。
+3. 点「确认新增授权」。回到用户列表，点进 `acme-dns` → **权限管理**，在「个人权限」里确认能看到这条策略。
+
+如果第 5 节提示没有权限，先核对这个用户绑定的策略，再检查 `Resource` 里的主账号 ID 和域名。不用为了排错给子账号加管理员权限。
 
 ## 5. 签发通配符证书（DNS-01）
 
